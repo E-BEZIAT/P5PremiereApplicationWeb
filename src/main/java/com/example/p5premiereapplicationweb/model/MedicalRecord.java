@@ -1,7 +1,9 @@
 package com.example.p5premiereapplicationweb.model;
 
-import java.util.List;
+import lombok.ToString;
 
+import java.util.List;
+@ToString
 public class MedicalRecord {
 
     private String firstName;
@@ -32,17 +34,6 @@ public class MedicalRecord {
 
     public void setBirthdate(String birthdate) {
         this.birthdate = birthdate;
-    }
-
-    @Override
-    public String toString() {
-        StringBuilder sb = new StringBuilder();
-        sb.append("First Name: " + getFirstName() + "\n");
-        sb.append("Last Name: " + getLastName() + "\n");
-        sb.append("Birth Date: " + getBirthdate() + "\n");
-        sb.append("Medications: " + getMedications() + "\n");
-        sb.append("Allergies: " + getAllergies() + "\n");
-        return sb.toString();
     }
 
     public List<String> getMedications() {

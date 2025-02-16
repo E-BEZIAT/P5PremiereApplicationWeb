@@ -1,5 +1,8 @@
 package com.example.p5premiereapplicationweb.model;
 
+import lombok.ToString;
+
+@ToString
 public class FireStation {
 
     private String address;
@@ -19,10 +22,5 @@ public class FireStation {
 
     public void setStation(int station) {
         this.station = station;
-    }
-
-    @Override
-    public String toString() {
-        return "FireStation{" + "address=" + getAddress() + ", station=" + getStation() + '}';
     }
 }

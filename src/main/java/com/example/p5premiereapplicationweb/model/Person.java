@@ -1,5 +1,8 @@
 package com.example.p5premiereapplicationweb.model;
 
+import lombok.ToString;
+
+@ToString
 public class Person {
     private String firstName;
     private String lastName;
@@ -8,6 +11,8 @@ public class Person {
     private int zip;
     private String phone;
     private String email;
+
+    private FireStation fireStation;
 
     public String getFirstName() {
         return firstName;
@@ -65,18 +70,12 @@ public class Person {
         this.email = email;
     }
 
-    @Override
-    public String toString() {
-        StringBuilder sb = new StringBuilder();
-        sb.append("First Name: " + getFirstName() + "\n");
-        sb.append("Last Name: " + getLastName() + "\n");
-        sb.append("Address: " + getAddress() + "\n");
-        sb.append("City: " + getCity() + "\n");
-        sb.append("Zip: " + getZip() + "\n");
-        sb.append("Phone: " + getPhone() + "\n");
-        sb.append("Email: " + getEmail() + "\n");
+    public FireStation getFireStation() {
+        return fireStation;
+    }
 
-        return sb.toString();
+    public void setFireStation(FireStation fireStation) {
+        this.fireStation = fireStation;
     }
 }
 
