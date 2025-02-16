@@ -19,6 +19,10 @@ public class SafetyNetData {
         this.persons = persons;
     }
 
+    public void addPerson(Person person) {
+        this.persons.add(person);
+    }
+
     public List<FireStation> getFirestations() {
         return firestations;
     }
@@ -27,11 +31,19 @@ public class SafetyNetData {
         this.firestations = firestations;
     }
 
+    public void addFirestation(FireStation firestation) {
+        this.firestations.add(firestation);
+    }
+
     public List<MedicalRecord> getMedicalrecords() {
         return medicalrecords;
     }
 
     public void setMedicalrecords(List<MedicalRecord> medicalrecords) {
         this.medicalrecords = medicalrecords;
+    }
+
+    public void addMedicalRecord(MedicalRecord medicalRecord) {
+        this.medicalrecords.add(medicalRecord);
     }
 }

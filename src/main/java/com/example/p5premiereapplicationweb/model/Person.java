@@ -12,7 +12,7 @@ public class Person {
     private String phone;
     private String email;
 
-    private FireStation fireStation;
+    private MedicalRecord medicalRecord;
 
     public String getFirstName() {
         return firstName;
@@ -70,12 +70,12 @@ public class Person {
         this.email = email;
     }
 
-    public FireStation getFireStation() {
-        return fireStation;
+    public MedicalRecord getMedicalRecord() {
+        return medicalRecord;
     }
 
-    public void setFireStation(FireStation fireStation) {
-        this.fireStation = fireStation;
+    public void setMedicalRecord(MedicalRecord medicalRecord) {
+        this.medicalRecord = medicalRecord;
     }
 }
 
