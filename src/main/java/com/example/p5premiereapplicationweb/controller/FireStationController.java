@@ -29,8 +29,6 @@ public class FireStationController {
     public Map<String, Object> getPersonsByStation(@RequestParam int stationNumber) {
         List<Person> persons = safetyNetService.getPersonsWithFireStations(stationNumber); //Récupère la liste de person associé à la FS (via le numéro de station)
         List<Map<String, String>> personsList = new ArrayList<>();
-        //List<Map<String, String>> adultsList = new ArrayList<>();
-        //List<Map<String, String>> childrenList = new ArrayList<>();
         List<Person> childrenList = persons.stream().filter(p -> safetyNetService.getAge(p.getFirstName(),p.getLastName())<18).toList();
         List<Person> adultsList = persons.stream().filter(p -> safetyNetService.getAge(p.getFirstName(),p.getLastName())>18).toList();
         int adultsCount = 0;
@@ -50,17 +48,17 @@ public class FireStationController {
             else {
                 childrenCount++;
             }
-
             personsList.add(personMap); //ajout de person et une liste de person
 
             }
 
         Map<String, Object> personsByStation = new HashMap<>(); //Map contient la liste de person (enfant et adulte) et le nb d'enfant et adulte
+        personsByStation.put("personsList", personsList);
         personsByStation.put("adultsCount", adultsCount);
         personsByStation.put("adultsList", adultsList);
         personsByStation.put("childrenCount", childrenCount);
         personsByStation.put("childrenList", childrenList);
-        personsByStation.put("personsList", personsList);
+
 
         return personsByStation;
         }

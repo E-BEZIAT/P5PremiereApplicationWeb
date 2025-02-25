@@ -35,14 +35,14 @@ public class SafetyNetService {
                 .toList();
 
         return PERSONS.stream()
-                .filter(p -> address.contains(p.getAddress())) //Si les Person contiennent l'adresse souhaité (au dessus) alors Person est sélectionné
+                .filter(person -> address.contains(person.getAddress())) //Si les Person contiennent l'adresse souhaité (au dessus) alors Person est sélectionné
                 .collect(Collectors.toList());
 
     }
 
     public Optional<Person> getMedicalRecordByName(String firstName, String lastName) {
         Optional<Person> personOptional = PERSONS.stream() //filtre Person par noms et prénoms
-                .filter(p -> p.getFirstName().equals(firstName) && p.getLastName().equals(lastName))
+                .filter(person -> person.getFirstName().equals(firstName) && person.getLastName().equals(lastName))
                 .findFirst();
 
         if (personOptional.isPresent()) {
@@ -77,6 +77,12 @@ public class SafetyNetService {
 
         return Period.between(birthdate, LocalDate.now()).getYears();
 
+    }
+
+    public List<Person> getPersonsWithAddress(String address) {
+        return PERSONS.stream()
+                .filter(pAddress -> pAddress.getAddress().equals(address))
+                .toList();
     }
 
 }
