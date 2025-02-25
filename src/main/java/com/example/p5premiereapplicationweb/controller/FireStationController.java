@@ -62,6 +62,5 @@ public class FireStationController {
 
         return personsByStation;
         }
-
     }
 
