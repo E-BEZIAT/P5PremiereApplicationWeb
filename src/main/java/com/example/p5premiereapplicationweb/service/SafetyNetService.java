@@ -85,4 +85,13 @@ public class SafetyNetService {
                 .toList();
     }
 
+    public int getFireStationByAddress(String address) {
+        for (FireStation fireStation : FIRE_STATIONS) {
+            if (fireStation.getAddress().equals(address)) {
+                return fireStation.getStation();
+            }
+        }
+        return -1;
+    }
+
 }

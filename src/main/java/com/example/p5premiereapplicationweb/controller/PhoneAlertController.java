@@ -16,13 +16,13 @@ import java.util.Map;
 
 @RestController
 @RequestMapping("/phoneAlert")
-public class phoneAlertController {
+public class PhoneAlertController {
 
     private final SafetyNetService safetyNetService;
 
     @Lazy
     @Autowired
-    public phoneAlertController(SafetyNetService safetyNetService) {
+    public PhoneAlertController(SafetyNetService safetyNetService) {
         this.safetyNetService = safetyNetService;
     }
 
