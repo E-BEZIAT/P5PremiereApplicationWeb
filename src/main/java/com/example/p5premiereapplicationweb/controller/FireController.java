@@ -1,8 +1,9 @@
 package com.example.p5premiereapplicationweb.controller;
 
-import com.example.p5premiereapplicationweb.model.FireStation;
-import com.example.p5premiereapplicationweb.model.MedicalRecord;
 import com.example.p5premiereapplicationweb.model.Person;
+import com.example.p5premiereapplicationweb.service.FireStationService;
+import com.example.p5premiereapplicationweb.service.MedicalRecordService;
+import com.example.p5premiereapplicationweb.service.PersonService;
 import com.example.p5premiereapplicationweb.service.SafetyNetService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Lazy;
@@ -17,29 +18,32 @@ import java.util.*;
 @RequestMapping("/fire")
 public class FireController {
 
-    private final SafetyNetService safetyNetService;
+    private final PersonService personService;
+    private final FireStationService fireStationService;
+    private final MedicalRecordService medicalRecordService;
 
     @Lazy
     @Autowired
-    public FireController(SafetyNetService safetyNetService) {
-        this.safetyNetService = safetyNetService;
+    public FireController(PersonService personService, FireStationService fireStationService, MedicalRecordService medicalRecordService) {
+        this.personService = personService;
+        this.fireStationService = fireStationService;
+        this.medicalRecordService = medicalRecordService;
     }
 
     @GetMapping
     public Map<String, Object> getPersonsInformationsByAddress(@RequestParam String address) {
 
-        List<Person> persons = safetyNetService.getPersonsWithAddress(address);
+        List<Person> persons = personService.getPersonsWithAddress(address);
         List<Map<String, Object>> personsInformation = persons.stream()
                 .map(person -> {
                     Map<String, Object> personInformation = new HashMap<>();
                     personInformation.put("firstName", person.getFirstName());
                     personInformation.put("lastName", person.getLastName());
                     personInformation.put("phone", person.getPhone());
-                    personInformation.put("age", safetyNetService.getAge(person.getFirstName(), person.getLastName()));
-                    personInformation.put("medicalRecord", safetyNetService.getMedicalRecordByName(person.getFirstName(), person.getLastName()));
-                    int fireStationNumber = safetyNetService.getFireStationByAddress(address);
+                    personInformation.put("age", personService.getAge(person.getFirstName(), person.getLastName()));
+                    int fireStationNumber = fireStationService.getFireStationByAddress(address);
                     personInformation.put("fireStationNumber", fireStationNumber);
-                    safetyNetService.getMedicalRecordByName(person.getFirstName(), person.getLastName())
+                    medicalRecordService.getMedicalRecordByName(person.getFirstName(), person.getLastName())
                             .ifPresent(medicalRecord -> {
                                 personInformation.put("medicalRecord", medicalRecord.getMedicalRecord());
                             });

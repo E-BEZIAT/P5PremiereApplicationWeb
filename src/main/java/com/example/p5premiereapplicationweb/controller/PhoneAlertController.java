@@ -27,23 +27,8 @@ public class PhoneAlertController {
     }
 
     @GetMapping
-    public Map<String, Object> getPhoneNumberByFireStation(@RequestParam int fireStation) {
-        List<Person> persons = safetyNetService.getPersonsWithFireStations(fireStation);
-        List<Map<String, String>> personsList = new ArrayList<>();
-
-        for (Person person : persons) {
-            Map<String, String> personMap = new HashMap<>();
-            personMap.put("firstName", person.getFirstName());
-            personMap.put("lastName", person.getLastName());
-            personMap.put("phone", person.getPhone());
-
-            personsList.add(personMap);
-        }
-
-        Map<String, Object> personsByStation = new HashMap<>();
-        personsByStation.put("personsList", personsList);
-
-        return personsByStation;
+    public List<String> getPhoneNumberByFireStation(@RequestParam int fireStation) {
+        return safetyNetService.getPhoneNumberWithFireStations(fireStation);
     }
 
 }
