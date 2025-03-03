@@ -1,14 +1,9 @@
 package com.example.p5premiereapplicationweb.model.response;
 
 import com.example.p5premiereapplicationweb.model.Person;
-import lombok.AllArgsConstructor;
-import lombok.Data;
-import lombok.NoArgsConstructor;
 import lombok.ToString;
 
 import java.util.List;
-//@AllArgsConstructor
-//@NoArgsConstructor
 @ToString
 public class FireStationResponseDTO {
     private List<Person> persons;

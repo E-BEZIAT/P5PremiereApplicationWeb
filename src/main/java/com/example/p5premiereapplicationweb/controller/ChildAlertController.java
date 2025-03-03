@@ -1,8 +1,8 @@
 package com.example.p5premiereapplicationweb.controller;
 
 import com.example.p5premiereapplicationweb.model.Person;
+import com.example.p5premiereapplicationweb.repository.PersonRepository;
 import com.example.p5premiereapplicationweb.service.PersonService;
-import com.example.p5premiereapplicationweb.service.SafetyNetService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Lazy;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -19,17 +19,19 @@ import java.util.Map;
 public class ChildAlertController {
 
     private final PersonService personService;
+    private final PersonRepository personRepository;
 
     @Lazy
     @Autowired
-        public ChildAlertController(PersonService personService) {
+        public ChildAlertController(PersonService personService, PersonRepository personRepository) {
         this.personService = personService;
+        this.personRepository = personRepository;
     }
 
     @GetMapping
     public Map<String, Object> getChildByAddress(@RequestParam String address) {
 
-        List<Person> persons = personService.getPersonsWithAddress(address);
+        List<Person> persons = personRepository.getPersonsWithAddress(address);
         List<Map<String, Object>> childrenList = persons.stream()
                 .filter(p -> personService.getAge(p.getFirstName(), p.getLastName()) < 18)
                 .map(child -> {

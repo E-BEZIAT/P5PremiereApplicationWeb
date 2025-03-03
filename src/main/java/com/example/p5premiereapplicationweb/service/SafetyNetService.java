@@ -33,18 +33,6 @@ public class SafetyNetService {
         }
     }
 
-    public List<String> getPhoneNumberWithFireStations(int stationNumber) {
-        List<String> addresses = FIRE_STATIONS.stream() //filtre les FS par adresse
-                .filter(fs -> fs.getStation() == stationNumber)
-                .map(FireStation::getAddress)
-                .toList();
-
-        return PERSONS.stream()
-                .filter(person -> addresses.contains(person.getAddress()))
-                .map(Person::getPhone)//Si les Person contiennent l'adresse souhaité (au dessus) alors Person est sélectionné
-                .collect(Collectors.toList());
-    }
-
     public List<Person> getPersonsWithFireStations(int stationNumber) {
         List<String> addresses = FIRE_STATIONS.stream() //filtre les FS par adresse
                 .filter(fs -> fs.getStation() == stationNumber)

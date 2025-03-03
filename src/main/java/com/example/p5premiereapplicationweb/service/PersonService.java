@@ -4,13 +4,19 @@ import com.example.p5premiereapplicationweb.model.FireStation;
 import com.example.p5premiereapplicationweb.model.MedicalRecord;
 import com.example.p5premiereapplicationweb.model.Person;
 import com.example.p5premiereapplicationweb.model.SafetyNetData;
+import com.example.p5premiereapplicationweb.model.response.FireResponseDTO;
+import com.example.p5premiereapplicationweb.model.response.FireStationResponseDTO;
+import com.example.p5premiereapplicationweb.repository.FireStationRepository;
+import com.example.p5premiereapplicationweb.repository.PersonRepository;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
 import java.time.LocalDate;
 import java.time.Period;
 import java.time.format.DateTimeFormatter;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 import java.util.Optional;
 @Service
 public class PersonService {
@@ -19,10 +25,16 @@ public class PersonService {
     public static List<FireStation> FIRE_STATIONS;
     public static List<MedicalRecord> MEDICAL_RECORDS;
     private final MedicalRecordService medicalRecordService;
+    private final PersonRepository personRepository;
+    private final FireStationService fireStationService;
+    private final FireStationRepository fireStationRepository;
 
     @Autowired
-    public PersonService(SafetyNetData safetyNetData, MedicalRecordService medicalRecordService) {
+    public PersonService(SafetyNetData safetyNetData, MedicalRecordService medicalRecordService, PersonRepository personRepository, FireStationService fireStationService, FireStationRepository fireStationRepository) {
         this.medicalRecordService = medicalRecordService;
+        this.personRepository = personRepository;
+        this.fireStationRepository = fireStationRepository;
+        this.fireStationService = fireStationService;
         if (PERSONS == null || FIRE_STATIONS == null || MEDICAL_RECORDS == null) {
             PERSONS = safetyNetData.getPersons();
             FIRE_STATIONS = safetyNetData.getFireStations();
@@ -31,28 +43,55 @@ public class PersonService {
     }
 
     public int getAge(String firstName, String lastName) {
-        Optional<Person> personOptional = medicalRecordService.getMedicalRecordByName(firstName, lastName);
+        Optional<MedicalRecord> medicalRecordOptional = medicalRecordService.getMedicalRecordByName(firstName, lastName);
 
-        if (personOptional.isEmpty()) { //Si pas de personne correspondant, retour -1
-            return -1;
-        }
-
-        Person person = personOptional.get();
-        MedicalRecord medicalRecord = person.getMedicalRecord(); //récupère le MR associé à person
-
-        if(medicalRecord == null || medicalRecord.getBirthdate() == null) { //Si pas de MR trouvé pour person, alors retourne -1
+        if (medicalRecordOptional.isEmpty() || medicalRecordOptional.get().getBirthdate() == null) { //Si pas de personne correspondant, retour -1
             return -1;
         }
 
         DateTimeFormatter formatter  = DateTimeFormatter.ofPattern("MM/dd/yyyy"); //récupère la date en mois/jour/année et la convertis en age
-        LocalDate birthdate = LocalDate.parse(medicalRecord.getBirthdate(), formatter);
+        LocalDate birthdate = LocalDate.parse(medicalRecordOptional.get().getBirthdate(), formatter);
 
         return Period.between(birthdate, LocalDate.now()).getYears();
     }
 
-    public List<Person> getPersonsWithAddress(String address) {
-        return PERSONS.stream()
-                .filter(pAddress -> pAddress.getAddress().equals(address))
+
+    public List<FireResponseDTO> getPersonsAndInformationsForAddress(String address) {
+        List<Person> persons = personRepository.getPersonsWithAddress(address);
+
+        return persons.stream()
+                .map(person -> {
+                    int age = getAge(person.getFirstName(), person.getLastName());
+                    int fireStationNumber = fireStationService.getFireStationByAddress(address);
+                    Optional<MedicalRecord> medicalRecord = medicalRecordService.getMedicalRecordByName(person.getFirstName(), person.getLastName());
+
+                    return new FireResponseDTO(
+                            person.getFirstName(),
+                            person.getLastName(),
+                            person.getPhone(),
+                            age,
+                            fireStationNumber,
+                            medicalRecord.orElse(null));
+                })
                 .toList();
+    }
+
+    public FireStationResponseDTO getPeopleByFireStationWithAdultAndChildCount(int stationNumber) {
+        var persons = fireStationRepository.getPersonsWithFireStations(stationNumber);
+        var countChild = 0;
+        var countAdult = 0;
+
+        for (Person person : persons) {
+
+            int age = getAge(person.getFirstName(), person.getLastName()); //Utilise getAge pour récupérer l'age des person
+            if (age > 18) { //Si +18 ans alors adulte, sinon enfant
+                countAdult++;
+            }
+            else {
+                countChild++;
+            }
+        }
+
+        return new FireStationResponseDTO(persons, countAdult, countChild);
     }
 }

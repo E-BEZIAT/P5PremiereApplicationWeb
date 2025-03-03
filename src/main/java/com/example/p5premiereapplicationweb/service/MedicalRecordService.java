@@ -27,20 +27,9 @@ public class MedicalRecordService {
         }
     }
 
-    public Optional<Person> getMedicalRecordByName(String firstName, String lastName) {
-        Optional<Person> personOptional = PERSONS.stream() //filtre Person par noms et prénoms
+    public Optional<MedicalRecord> getMedicalRecordByName(String firstName, String lastName) {
+        return MEDICAL_RECORDS.stream()
                 .filter(person -> person.getFirstName().equals(firstName) && person.getLastName().equals(lastName))
                 .findFirst();
-
-        if (personOptional.isPresent()) {
-            Person person = personOptional.get();
-
-            Optional<MedicalRecord> medicalRecord = MEDICAL_RECORDS.stream() //filtre MR par noms et prénoms
-                    .filter(mr -> mr.getFirstName().equals(firstName) && mr.getLastName().equals(lastName))
-                    .findFirst();
-
-            medicalRecord.ifPresent(person::setMedicalRecord); //Si même nom et prénom trouvé alors dossier associé à Person
-        }
-        return personOptional; //retourne person et son MR
     }
 }
