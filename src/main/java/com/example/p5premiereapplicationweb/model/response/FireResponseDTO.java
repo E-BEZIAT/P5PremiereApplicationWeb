@@ -1,10 +1,7 @@
 package com.example.p5premiereapplicationweb.model.response;
 
 import com.example.p5premiereapplicationweb.model.MedicalRecord;
-import com.example.p5premiereapplicationweb.model.Person;
 import lombok.ToString;
-
-import java.util.List;
 @ToString
 public class FireResponseDTO {
     private String firstName;

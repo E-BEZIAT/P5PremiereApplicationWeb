@@ -1,6 +1,5 @@
 package com.example.p5premiereapplicationweb.controller;
 
-import com.example.p5premiereapplicationweb.model.Person;
 import com.example.p5premiereapplicationweb.model.response.FireResponseDTO;
 import com.example.p5premiereapplicationweb.service.FireStationService;
 import com.example.p5premiereapplicationweb.service.MedicalRecordService;
@@ -12,9 +11,7 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
-import java.util.HashMap;
 import java.util.List;
-import java.util.Map;
 
 @RestController
 @RequestMapping("/fire")

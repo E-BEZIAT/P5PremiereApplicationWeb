@@ -37,4 +37,20 @@ public class FireStationRepository {
                 .map(Person::getPhone)//Si les Person contiennent l'adresse souhaité (au dessus) alors Person est sélectionné
                 .collect(Collectors.toList());
     }
+
+    public int getFireStationByAddress(String address) {
+        for (FireStation fireStation : FIRE_STATIONS) {
+            if (fireStation.getAddress().equals(address)) {
+                return fireStation.getStation();
+            }
+        }
+        return -1;
+    }
+
+    public List<String> getAddressByFireStation(List<Integer> stations) {
+        return FIRE_STATIONS.stream()
+                .filter(fs -> stations.contains(fs.getStation()))
+                .map(FireStation::getAddress)
+                .toList();
+    }
 }

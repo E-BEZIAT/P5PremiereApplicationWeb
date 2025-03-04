@@ -4,20 +4,22 @@ import com.example.p5premiereapplicationweb.model.FireStation;
 import com.example.p5premiereapplicationweb.model.MedicalRecord;
 import com.example.p5premiereapplicationweb.model.Person;
 import com.example.p5premiereapplicationweb.model.SafetyNetData;
+import com.example.p5premiereapplicationweb.model.response.ChildAlertResponseDTO;
 import com.example.p5premiereapplicationweb.model.response.FireResponseDTO;
 import com.example.p5premiereapplicationweb.model.response.FireStationResponseDTO;
 import com.example.p5premiereapplicationweb.repository.FireStationRepository;
 import com.example.p5premiereapplicationweb.repository.PersonRepository;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.context.annotation.Lazy;
 import org.springframework.stereotype.Service;
 
 import java.time.LocalDate;
 import java.time.Period;
 import java.time.format.DateTimeFormatter;
-import java.util.HashMap;
+import java.util.Collections;
 import java.util.List;
-import java.util.Map;
 import java.util.Optional;
+
 @Service
 public class PersonService {
 
@@ -30,7 +32,7 @@ public class PersonService {
     private final FireStationRepository fireStationRepository;
 
     @Autowired
-    public PersonService(SafetyNetData safetyNetData, MedicalRecordService medicalRecordService, PersonRepository personRepository, FireStationService fireStationService, FireStationRepository fireStationRepository) {
+    public PersonService(SafetyNetData safetyNetData, MedicalRecordService medicalRecordService, PersonRepository personRepository, @Lazy FireStationService fireStationService, FireStationRepository fireStationRepository) {
         this.medicalRecordService = medicalRecordService;
         this.personRepository = personRepository;
         this.fireStationRepository = fireStationRepository;
@@ -62,7 +64,7 @@ public class PersonService {
         return persons.stream()
                 .map(person -> {
                     int age = getAge(person.getFirstName(), person.getLastName());
-                    int fireStationNumber = fireStationService.getFireStationByAddress(address);
+                    int fireStationNumber = fireStationRepository.getFireStationByAddress(address);
                     Optional<MedicalRecord> medicalRecord = medicalRecordService.getMedicalRecordByName(person.getFirstName(), person.getLastName());
 
                     return new FireResponseDTO(
@@ -91,7 +93,29 @@ public class PersonService {
                 countChild++;
             }
         }
-
         return new FireStationResponseDTO(persons, countAdult, countChild);
+    }
+
+    public List<ChildAlertResponseDTO> getListOfChildAlerts(String address) {
+
+        List<Person> persons = personRepository.getPersonsWithAddress(address);
+        List<Person> children = persons.stream()
+                .filter(p -> getAge(p.getFirstName(), p.getLastName()) < 18)
+                .toList();
+        List<Person> otherPersons = persons.stream()
+                .filter(p -> getAge(p.getFirstName(), p.getLastName()) > 18)
+                .toList();
+
+        if(children.isEmpty()) {
+            return Collections.emptyList();
+        }
+
+        return children.stream()
+                .map(child -> new ChildAlertResponseDTO(
+                            child.getFirstName(),
+                            child.getLastName(),
+                            getAge(child.getFirstName(), child.getLastName()),
+                            otherPersons))
+                .toList();
     }
 }

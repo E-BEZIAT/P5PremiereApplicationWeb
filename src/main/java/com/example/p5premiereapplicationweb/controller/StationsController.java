@@ -1,34 +1,26 @@
 package com.example.p5premiereapplicationweb.controller;
 
-import com.example.p5premiereapplicationweb.model.FireStation;
-import com.example.p5premiereapplicationweb.model.Person;
-import com.example.p5premiereapplicationweb.service.SafetyNetService;
-import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.context.annotation.Lazy;
+import com.example.p5premiereapplicationweb.model.response.StationsResponseDTO;
+import com.example.p5premiereapplicationweb.service.FireStationService;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
 import java.util.List;
-import java.util.Map;
 
 @RestController
-@RequestMapping("/Stations")
+@RequestMapping("/flood")
 public class StationsController {
 
-    private final SafetyNetService safetyNetService;
+    private final FireStationService fireStationService;
 
-    public StationsController(SafetyNetService safetyNetService) {
-        this.safetyNetService = safetyNetService;
+    public StationsController(FireStationService fireStationService) {
+        this.fireStationService = fireStationService;
     }
 
-   /** @GetMapping
-    /**public Map<String, Object> getHousesByStation(@RequestParam int stationNumber) {
-        List<String> personsAddress = safetyNetService.getAddressByFireStation(stationNumber);
-        List<List<Person>> persons = personsAddress.stream()
-                .map(safetyNetService::getPersonsWithAddress)
-                .toList();
-
-    }**/
+   @GetMapping("/stations")
+    public List<StationsResponseDTO> getHousesByStation(@RequestParam List<Integer> stations) {
+        return fireStationService.listOfHouseServedByStation(stations);
+   }
 }

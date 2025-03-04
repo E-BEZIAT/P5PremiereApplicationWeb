@@ -1,7 +1,6 @@
 package com.example.p5premiereapplicationweb.controller;
 
 import com.example.p5premiereapplicationweb.model.response.FireStationResponseDTO;
-import com.example.p5premiereapplicationweb.service.FireStationService;
 import com.example.p5premiereapplicationweb.service.PersonService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Lazy;
