@@ -9,7 +9,6 @@ import com.example.p5premiereapplicationweb.model.response.StationsResponseDTO;
 import com.example.p5premiereapplicationweb.repository.FireStationRepository;
 import com.example.p5premiereapplicationweb.repository.PersonRepository;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.context.annotation.Lazy;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
@@ -24,7 +23,7 @@ public class FireStationService {
     private final MedicalRecordService medicalRecordService;
 
     @Autowired
-    public FireStationService(FireStationRepository fireStationRepository, PersonRepository personRepository,@Lazy PersonService personService, MedicalRecordService medicalRecordService) {
+    public FireStationService(FireStationRepository fireStationRepository, PersonRepository personRepository, PersonService personService, MedicalRecordService medicalRecordService) {
         this.fireStationRepository = fireStationRepository;
         this.personRepository = personRepository;
         this.personService = personService;
