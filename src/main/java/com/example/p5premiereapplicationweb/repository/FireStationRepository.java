@@ -2,14 +2,14 @@ package com.example.p5premiereapplicationweb.repository;
 
 import com.example.p5premiereapplicationweb.model.FireStation;
 import com.example.p5premiereapplicationweb.model.Person;
-import org.springframework.stereotype.Repository;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
+import java.util.Optional;
 import java.util.stream.Collectors;
 
-import static com.example.p5premiereapplicationweb.service.SafetyNetService.FIRE_STATIONS;
-import static com.example.p5premiereapplicationweb.service.SafetyNetService.PERSONS;
+import static com.example.p5premiereapplicationweb.service.PersonService.FIRE_STATIONS;
+import static com.example.p5premiereapplicationweb.service.PersonService.PERSONS;
 
 @Service
 public class FireStationRepository {
@@ -52,5 +52,26 @@ public class FireStationRepository {
                 .filter(fs -> stations.contains(fs.getStation()))
                 .map(FireStation::getAddress)
                 .toList();
+    }
+
+    public Optional<FireStation> getFireWithAddress(String address) {
+        return FIRE_STATIONS.stream()
+                .filter(fs -> fs.getAddress().equals(address))
+                .findFirst();
+    }
+
+    public void saveFireStation(FireStation fireStation) {
+        FIRE_STATIONS.add(fireStation);
+    }
+
+    public void deleteFireStation(String address, int stationNumber) {
+        FIRE_STATIONS.removeIf(fs -> fs.getAddress().equals(address) && fs.getStation() == stationNumber);
+    }
+
+    public void updateFireStation(FireStation fireStation, FireStation updatedFireStation) {
+        int index = FIRE_STATIONS.indexOf(fireStation);
+        if (index != -1) {
+            FIRE_STATIONS.set(index, fireStation);
+        }
     }
 }

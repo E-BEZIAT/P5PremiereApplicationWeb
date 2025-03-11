@@ -1,11 +1,13 @@
 package com.example.p5premiereapplicationweb.service;
 
+import com.example.p5premiereapplicationweb.model.FireStation;
 import com.example.p5premiereapplicationweb.model.MedicalRecord;
 import com.example.p5premiereapplicationweb.model.Person;
+import com.example.p5premiereapplicationweb.model.parameter.FireStationParameter;
 import com.example.p5premiereapplicationweb.model.response.PersonInfoDTO;
 import com.example.p5premiereapplicationweb.model.response.PersonsByAddressDTO;
 import com.example.p5premiereapplicationweb.model.response.PhoneAlertResponseDTO;
-import com.example.p5premiereapplicationweb.model.response.StationsResponseDTO;
+import com.example.p5premiereapplicationweb.model.response.StationResponseDTO;
 import com.example.p5premiereapplicationweb.repository.FireStationRepository;
 import com.example.p5premiereapplicationweb.repository.PersonRepository;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -36,7 +38,7 @@ public class FireStationService {
         return new PhoneAlertResponseDTO(phoneNumbersList);
     }
 
-    public List<StationsResponseDTO> listOfHouseServedByStation(List<Integer> stations) {
+    public List<StationResponseDTO> listOfHouseServedByStation(List<Integer> stations) {
         return stations.stream()
                 .map(station -> {
                     List<String> addresses = fireStationRepository.getAddressByFireStation(List.of(station));
@@ -62,8 +64,37 @@ public class FireStationService {
                             })
                             .toList();
 
-                    return new StationsResponseDTO(station, personsByAddress);
+                    return new StationResponseDTO(station, personsByAddress);
                 })
                 .toList();
     }
+
+    public void addFireStation(FireStationParameter fireStationParameter) {
+        FireStation newFireStation = new FireStation();
+        newFireStation.setAddress(fireStationParameter.getAddress());
+        newFireStation.setStation(fireStationParameter.getStation());
+
+        fireStationRepository.saveFireStation(newFireStation);
+    }
+
+    public void deleteFireStation(FireStationParameter fireStationParameter) {
+                fireStationRepository.deleteFireStation(fireStationParameter.getAddress(), fireStationParameter.getStation());
+    }
+
+    public void updateFireStation(FireStationParameter fireStationParameter) {
+        Optional<FireStation> optionalFireStation = fireStationRepository.getFireWithAddress(fireStationParameter.getAddress());
+
+        if (optionalFireStation.isPresent()) {
+            FireStation fireStation = optionalFireStation.get();
+
+            FireStation uptdatedFireStation = new FireStation();
+            uptdatedFireStation.setAddress(fireStation.getAddress());
+            uptdatedFireStation.setStation(fireStationParameter.getStation());
+
+            fireStationRepository.updateFireStation(fireStation, uptdatedFireStation);
+        } else {
+            System.out.println("FireStation not found");
+        }
+    }
+
 }

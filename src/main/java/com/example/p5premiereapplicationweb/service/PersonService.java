@@ -4,6 +4,7 @@ import com.example.p5premiereapplicationweb.model.FireStation;
 import com.example.p5premiereapplicationweb.model.MedicalRecord;
 import com.example.p5premiereapplicationweb.model.Person;
 import com.example.p5premiereapplicationweb.model.SafetyNetData;
+import com.example.p5premiereapplicationweb.model.parameter.PersonParameter;
 import com.example.p5premiereapplicationweb.model.response.*;
 import com.example.p5premiereapplicationweb.repository.FireStationRepository;
 import com.example.p5premiereapplicationweb.repository.PersonRepository;
@@ -136,5 +137,43 @@ public class PersonService {
         var email = personRepository.getEmailsFromCity(city);
 
         return new CommunityEmailResponseDTO(email);
+    }
+
+    public void addPerson (PersonParameter personParameter) {
+        Person person = new Person();
+        person.setFirstName(personParameter.getFirstName());
+        person.setLastName(personParameter.getLastName());
+        person.setPhone(personParameter.getPhone());
+        person.setEmail(personParameter.getEmail());
+        person.setAddress(personParameter.getAddress());
+        person.setCity(personParameter.getCity());
+        person.setZip(personParameter.getZip());
+
+        personRepository.savePerson(person);
+    }
+
+    public void deletePerson (PersonParameter personParameter) {
+                personRepository.deletePerson(personParameter.getFirstName(), personParameter.getLastName());
+    }
+
+    public void updatePerson (PersonParameter personParameter) {
+        Optional<Person> optionalPerson = personRepository.getPersonsWithFirstNameAndLastName(personParameter.getFirstName(), personParameter.getLastName());
+
+        if(optionalPerson.isPresent()) {
+            Person person = optionalPerson.get();
+
+            Person uptdatedPerson = new Person();
+            uptdatedPerson.setFirstName(person.getFirstName()); // utilisation de person.getFirstName pour qu'il n'y ait pas de changement sur le first and last Name
+            uptdatedPerson.setLastName(person.getLastName());
+            uptdatedPerson.setPhone(personParameter.getPhone());
+            uptdatedPerson.setEmail(personParameter.getEmail());
+            uptdatedPerson.setAddress(personParameter.getAddress());
+            uptdatedPerson.setCity(personParameter.getCity());
+            uptdatedPerson.setZip(personParameter.getZip());
+
+            personRepository.updatePerson(person, uptdatedPerson);
+        } else {
+            System.out.println("Person not found");
+        }
     }
 }

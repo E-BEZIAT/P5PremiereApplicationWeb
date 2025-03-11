@@ -25,6 +25,5 @@ public class PhoneAlertController {
     public PhoneAlertResponseDTO getPhoneNumberByFireStation(@RequestParam int fireStation) {
         return fireStationService.getListOfPhoneNumbers(fireStation);
     }
-
 }
 

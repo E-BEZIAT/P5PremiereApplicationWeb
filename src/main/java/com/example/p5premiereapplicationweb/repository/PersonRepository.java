@@ -1,24 +1,16 @@
 package com.example.p5premiereapplicationweb.repository;
 
 import com.example.p5premiereapplicationweb.model.Person;
-import com.example.p5premiereapplicationweb.service.MedicalRecordService;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
-import java.util.ArrayList;
 import java.util.List;
+import java.util.Optional;
 
-import static com.example.p5premiereapplicationweb.service.SafetyNetService.PERSONS;
+import static com.example.p5premiereapplicationweb.service.PersonService.PERSONS;
 
 @Service
 public class PersonRepository {
 
-    private final MedicalRecordService medicalRecordService;
-
-    @Autowired
-    public PersonRepository(MedicalRecordService medicalRecordService) {
-        this.medicalRecordService = medicalRecordService;
-    }
     public List<Person> getPersonsWithAddress(String address) {
         return PERSONS.stream()
                 .filter(pAddress -> pAddress.getAddress().equals(address))
@@ -31,10 +23,31 @@ public class PersonRepository {
                 .toList();
     }
 
+    public Optional<Person> getPersonsWithFirstNameAndLastName(String firstName, String lastName) {
+        return PERSONS.stream()
+                .filter(p -> p.getFirstName().equals(firstName) && p.getLastName().equals(lastName))
+                .findFirst();
+    }
+
     public List<String> getEmailsFromCity(String city) {
         return PERSONS.stream()
                 .filter(pCity -> pCity.getCity().equals(city))
                 .map(Person::getEmail)
                 .toList();
+    }
+
+    public void savePerson(Person person) {
+        PERSONS.add(person);
+    }
+
+    public void deletePerson(String firstName, String lastName) {
+        PERSONS.removeIf(p -> p.getFirstName().equals(firstName)&& p.getLastName().equals(lastName));
+    }
+
+    public void updatePerson(Person person, Person updatedPerson) {
+        int index = PERSONS.indexOf(person);
+        if (index != -1) {
+            PERSONS.set(index, updatedPerson);
+        }
     }
 }

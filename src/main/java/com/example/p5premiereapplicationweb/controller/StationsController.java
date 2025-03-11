@@ -1,6 +1,6 @@
 package com.example.p5premiereapplicationweb.controller;
 
-import com.example.p5premiereapplicationweb.model.response.StationsResponseDTO;
+import com.example.p5premiereapplicationweb.model.response.StationResponseDTO;
 import com.example.p5premiereapplicationweb.service.FireStationService;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
@@ -20,7 +20,7 @@ public class StationsController {
     }
 
    @GetMapping("/stations")
-    public List<StationsResponseDTO> getHousesByStation(@RequestParam List<Integer> stations) {
+    public List<StationResponseDTO> getHousesByStation(@RequestParam List<Integer> stations) {
         return fireStationService.listOfHouseServedByStation(stations);
    }
 }
