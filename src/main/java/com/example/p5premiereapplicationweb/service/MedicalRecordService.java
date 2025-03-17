@@ -47,26 +47,19 @@ public class MedicalRecordService {
         medicalRecordRepository.saveMedicalRecord( medicalRecord );
     }
 
-    public void deleteMedicalRecord(MedicalRecordParameter medicalRecordParameter) {
-        medicalRecordRepository.deleteMedicalRecord(medicalRecordParameter.getFirstName(), medicalRecordParameter.getLastName());
+    public void deleteMedicalRecord(String firstName, String lastName) {
+        medicalRecordRepository.deleteMedicalRecord(firstName, lastName);
     }
 
     public void updateMedicalRecord(MedicalRecordParameter medicalRecordParameter) {
-        Optional<MedicalRecord> optionalMedicalRecord = medicalRecordRepository.getMedicalRecordWithFirstNameAndLastName(medicalRecordParameter.getFirstName(), medicalRecordParameter.getLastName());
+        MedicalRecord medicalRecord = medicalRecordRepository.getMedicalRecordWithFirstNameAndLastName(
+                medicalRecordParameter.getFirstName(),
+                medicalRecordParameter.getLastName()
+        ).orElseThrow();
 
-        if (optionalMedicalRecord.isPresent()) {
-            MedicalRecord medicalRecord = optionalMedicalRecord.get();
+            medicalRecord.setBirthdate(medicalRecordParameter.getBirthdate());
+            medicalRecord.setMedications(medicalRecordParameter.getMedications());
+            medicalRecord.setAllergies(medicalRecordParameter.getAllergies());
 
-            MedicalRecord medicalRecordUpdated = new MedicalRecord();
-            medicalRecordUpdated.setFirstName(medicalRecord.getFirstName());
-            medicalRecordUpdated.setLastName(medicalRecord.getLastName());
-            medicalRecordUpdated.setBirthdate(medicalRecordParameter.getBirthdate());
-            medicalRecordUpdated.setMedications(medicalRecordParameter.getMedications());
-            medicalRecordUpdated.setAllergies(medicalRecordParameter.getAllergies());
-
-            medicalRecordRepository.updateMedicalRecord(medicalRecord,  medicalRecordUpdated);
-        } else {
-            System.out.println("Medical Record not found");
-        }
     }
 }

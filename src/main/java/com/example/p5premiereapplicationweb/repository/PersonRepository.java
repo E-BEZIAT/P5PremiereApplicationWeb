@@ -38,16 +38,10 @@ public class PersonRepository {
 
     public void savePerson(Person person) {
         PERSONS.add(person);
+        System.out.println("Personne ajoutée : " + person);
     }
 
     public void deletePerson(String firstName, String lastName) {
         PERSONS.removeIf(p -> p.getFirstName().equals(firstName)&& p.getLastName().equals(lastName));
-    }
-
-    public void updatePerson(Person person, Person updatedPerson) {
-        int index = PERSONS.indexOf(person);
-        if (index != -1) {
-            PERSONS.set(index, updatedPerson);
-        }
     }
 }

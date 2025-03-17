@@ -1,7 +1,9 @@
 package com.example.p5premiereapplicationweb.model.parameter;
 
-import java.util.List;
+import lombok.ToString;
 
+import java.util.List;
+ @ToString
 public class MedicalRecordParameter {
     private String firstName;
     private String lastName;

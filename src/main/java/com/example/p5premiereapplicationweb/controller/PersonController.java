@@ -3,8 +3,9 @@ package com.example.p5premiereapplicationweb.controller;
 import com.example.p5premiereapplicationweb.model.parameter.PersonParameter;
 import com.example.p5premiereapplicationweb.model.response.PersonInfoLastNameResponseDTO;
 import com.example.p5premiereapplicationweb.service.PersonService;
-
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -25,19 +26,18 @@ public class PersonController {
     }
 
     @PostMapping("/person")
-    public void addPerson(@RequestBody PersonParameter person) {
+    public ResponseEntity<String> addPerson(@RequestBody PersonParameter person) {
         personService.addPerson(person);
+        return ResponseEntity.status(HttpStatus.CREATED).body("Personne ajoutée avec succès");
     }
 
-    @DeleteMapping("/person")
-    public void deletePerson(@RequestBody PersonParameter person) {
-        personService.deletePerson(person);
-    }
-
-    @PutMapping("/person")
+    @PatchMapping("/person")
     public void updatePerson(@RequestBody PersonParameter person) {
         personService.updatePerson(person);
     }
 
-
+    @DeleteMapping("/person")
+    public void deletePerson(@RequestParam String firstName, @RequestParam String lastName) {
+        personService.deletePerson(firstName, lastName);
+    }
 }

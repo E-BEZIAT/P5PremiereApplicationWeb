@@ -1,5 +1,8 @@
 package com.example.p5premiereapplicationweb.model.parameter;
 
+import lombok.ToString;
+
+@ToString
 public class FireStationParameter {
     private String address;
     private int station;

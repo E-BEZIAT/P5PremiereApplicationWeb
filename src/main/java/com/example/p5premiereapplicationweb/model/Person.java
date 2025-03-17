@@ -12,8 +12,6 @@ public class Person {
     private String phone;
     private String email;
 
-    private MedicalRecord medicalRecord;
-
     public String getFirstName() {
         return firstName;
     }
@@ -68,14 +66,6 @@ public class Person {
 
     public void setEmail(String email) {
         this.email = email;
-    }
-
-    public MedicalRecord getMedicalRecord() {
-        return medicalRecord;
-    }
-
-    public void setMedicalRecord(MedicalRecord medicalRecord) {
-        this.medicalRecord = medicalRecord;
     }
 }
 

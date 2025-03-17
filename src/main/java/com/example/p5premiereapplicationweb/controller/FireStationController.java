@@ -5,6 +5,8 @@ import com.example.p5premiereapplicationweb.model.response.FireStationResponseDT
 import com.example.p5premiereapplicationweb.service.FireStationService;
 import com.example.p5premiereapplicationweb.service.PersonService;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 @RestController
@@ -26,16 +28,17 @@ public class FireStationController {
     }
 
     @PatchMapping("/firestation")
-    public void addFireStation(@RequestBody FireStationParameter fireStationParameter) {
+    public ResponseEntity<String> addFireStation(@RequestBody FireStationParameter fireStationParameter) {
         fireStationService.addFireStation(fireStationParameter);
+        return ResponseEntity.status(HttpStatus.CREATED).body("Personne ajoutée avec succès");
     }
 
     @DeleteMapping("/firestation")
-    public void deleteFireStation(@RequestBody FireStationParameter fireStationParameter) {
-        fireStationService.deleteFireStation(fireStationParameter);
+    public void deleteFireStation(@RequestParam String address, @RequestParam int StationNumber) {
+        fireStationService.deleteFireStation(address, StationNumber);
     }
 
-    @PutMapping("/firestation")
+    @PatchMapping("/firestation")
     public void updateFireStation(@RequestBody FireStationParameter fireStationParameter) {
         fireStationService.updateFireStation(fireStationParameter);
     }

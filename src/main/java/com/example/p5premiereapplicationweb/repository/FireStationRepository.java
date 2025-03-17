@@ -67,11 +67,4 @@ public class FireStationRepository {
     public void deleteFireStation(String address, int stationNumber) {
         FIRE_STATIONS.removeIf(fs -> fs.getAddress().equals(address) && fs.getStation() == stationNumber);
     }
-
-    public void updateFireStation(FireStation fireStation, FireStation updatedFireStation) {
-        int index = FIRE_STATIONS.indexOf(fireStation);
-        if (index != -1) {
-            FIRE_STATIONS.set(index, fireStation);
-        }
-    }
 }

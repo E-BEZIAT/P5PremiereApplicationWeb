@@ -77,24 +77,16 @@ public class FireStationService {
         fireStationRepository.saveFireStation(newFireStation);
     }
 
-    public void deleteFireStation(FireStationParameter fireStationParameter) {
-                fireStationRepository.deleteFireStation(fireStationParameter.getAddress(), fireStationParameter.getStation());
+    public void deleteFireStation(String address, int stationNumber) {
+                fireStationRepository.deleteFireStation(address, stationNumber);
     }
 
     public void updateFireStation(FireStationParameter fireStationParameter) {
-        Optional<FireStation> optionalFireStation = fireStationRepository.getFireWithAddress(fireStationParameter.getAddress());
+         FireStation fireStation = fireStationRepository.getFireWithAddress(
+                 fireStationParameter.getAddress()
+         ).orElseThrow();
 
-        if (optionalFireStation.isPresent()) {
-            FireStation fireStation = optionalFireStation.get();
-
-            FireStation uptdatedFireStation = new FireStation();
-            uptdatedFireStation.setAddress(fireStation.getAddress());
-            uptdatedFireStation.setStation(fireStationParameter.getStation());
-
-            fireStationRepository.updateFireStation(fireStation, uptdatedFireStation);
-        } else {
-            System.out.println("FireStation not found");
-        }
+            fireStation.setStation(fireStationParameter.getStation());
     }
 
 }

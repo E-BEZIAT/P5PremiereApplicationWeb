@@ -44,8 +44,8 @@ public class PersonService {
     public int getAge(String firstName, String lastName) {
         Optional<MedicalRecord> medicalRecordOptional = medicalRecordService.getMedicalRecordByName(firstName, lastName);
 
-        if (medicalRecordOptional.isEmpty() || medicalRecordOptional.get().getBirthdate() == null) { //Si pas de personne correspondant, retour -1
-            return -1;
+        if (medicalRecordOptional.isEmpty() || medicalRecordOptional.get().getBirthdate() == null) { //Si pas de personne correspondant, retour 0
+            return 0;
         }
 
         DateTimeFormatter formatter  = DateTimeFormatter.ofPattern("MM/dd/yyyy"); //récupère la date en mois/jour/année et la convertis en age
@@ -140,6 +140,12 @@ public class PersonService {
     }
 
     public void addPerson (PersonParameter personParameter) {
+        Optional<Person> existingPerson = personRepository.getPersonsWithFirstNameAndLastName(personParameter.getFirstName(), personParameter.getLastName());
+
+        if (existingPerson.isPresent()) {
+            throw new IllegalArgumentException("Cette personne existe déjà.");
+        }
+
         Person person = new Person();
         person.setFirstName(personParameter.getFirstName());
         person.setLastName(personParameter.getLastName());
@@ -152,28 +158,20 @@ public class PersonService {
         personRepository.savePerson(person);
     }
 
-    public void deletePerson (PersonParameter personParameter) {
-                personRepository.deletePerson(personParameter.getFirstName(), personParameter.getLastName());
+    public void deletePerson (String firstName, String lastName) {
+                personRepository.deletePerson(firstName, lastName);
     }
 
     public void updatePerson (PersonParameter personParameter) {
-        Optional<Person> optionalPerson = personRepository.getPersonsWithFirstNameAndLastName(personParameter.getFirstName(), personParameter.getLastName());
+        Person person = personRepository.getPersonsWithFirstNameAndLastName(
+                personParameter.getFirstName(),
+                personParameter.getLastName()
+        ).orElseThrow();
 
-        if(optionalPerson.isPresent()) {
-            Person person = optionalPerson.get();
-
-            Person uptdatedPerson = new Person();
-            uptdatedPerson.setFirstName(person.getFirstName()); // utilisation de person.getFirstName pour qu'il n'y ait pas de changement sur le first and last Name
-            uptdatedPerson.setLastName(person.getLastName());
-            uptdatedPerson.setPhone(personParameter.getPhone());
-            uptdatedPerson.setEmail(personParameter.getEmail());
-            uptdatedPerson.setAddress(personParameter.getAddress());
-            uptdatedPerson.setCity(personParameter.getCity());
-            uptdatedPerson.setZip(personParameter.getZip());
-
-            personRepository.updatePerson(person, uptdatedPerson);
-        } else {
-            System.out.println("Person not found");
-        }
+            person.setPhone(personParameter.getPhone());
+            person.setEmail(personParameter.getEmail());
+            person.setAddress(personParameter.getAddress());
+            person.setCity(personParameter.getCity());
+            person.setZip(personParameter.getZip());
     }
 }
