@@ -14,6 +14,7 @@ import org.springframework.stereotype.Service;
 import java.time.LocalDate;
 import java.time.Period;
 import java.time.format.DateTimeFormatter;
+import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
 import java.util.Optional;
@@ -140,9 +141,9 @@ public class PersonService {
     }
 
     public void addPerson (PersonParameter personParameter) {
-        Optional<Person> existingPerson = personRepository.getPersonsWithFirstNameAndLastName(personParameter.getFirstName(), personParameter.getLastName());
+        Person existingPerson = personRepository.getPersonsWithFirstNameAndLastName(personParameter.getFirstName(), personParameter.getLastName());
 
-        if (existingPerson.isPresent()) {
+        if (existingPerson != null) {
             throw new IllegalArgumentException("Cette personne existe déjà.");
         }
 
@@ -166,12 +167,29 @@ public class PersonService {
         Person person = personRepository.getPersonsWithFirstNameAndLastName(
                 personParameter.getFirstName(),
                 personParameter.getLastName()
-        ).orElseThrow();
+        );
 
             person.setPhone(personParameter.getPhone());
             person.setEmail(personParameter.getEmail());
             person.setAddress(personParameter.getAddress());
             person.setCity(personParameter.getCity());
             person.setZip(personParameter.getZip());
+    }
+
+    public List<PersonInfoDTO> getListOfResidents (String address) {
+        List<Person> residents = personRepository.getPersonsWithAddress(address);
+        return residents.stream()
+                .map(person -> {
+                    int age = getAge(person.getFirstName(), person.getLastName());
+                    Optional<MedicalRecord> medicalRecord = medicalRecordService.getMedicalRecordByName(person.getFirstName(), person.getLastName());
+
+                    return new PersonInfoDTO(
+                            person.getFirstName(),
+                            person.getLastName(),
+                            person.getPhone(),
+                            age,
+                            medicalRecord.orElse(null));
+                })
+                .toList();
     }
 }

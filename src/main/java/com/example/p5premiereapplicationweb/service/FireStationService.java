@@ -38,34 +38,19 @@ public class FireStationService {
         return new PhoneAlertResponseDTO(phoneNumbersList);
     }
 
+    public StationResponseDTO getPersonsByStation(int station) {
+        List<String> addresses = fireStationRepository.getAddressByFireStation(List.of(station));
+
+        List<PersonsByAddressDTO> personsByAddress = addresses.stream()
+                .map(address -> new PersonsByAddressDTO(address, personService.getListOfResidents(address)))
+                .toList();
+
+        return new StationResponseDTO(station, personsByAddress);
+    }
+
     public List<StationResponseDTO> listOfHouseServedByStation(List<Integer> stations) {
         return stations.stream()
-                .map(station -> {
-                    List<String> addresses = fireStationRepository.getAddressByFireStation(List.of(station));
-
-                    List<PersonsByAddressDTO> personsByAddress = addresses.stream()
-                            .map(address -> {
-                                List<Person> persons = personRepository.getPersonsWithAddress(address);
-
-                                List<PersonInfoDTO> residents = persons.stream()
-                                        .map(person -> {
-                                            int age = personService.getAge(person.getFirstName(), person.getLastName());
-                                            Optional<MedicalRecord> medicalRecord = medicalRecordService.getMedicalRecordByName(person.getFirstName(), person.getLastName());
-
-                                            return new PersonInfoDTO(
-                                                    person.getFirstName(),
-                                                    person.getLastName(),
-                                                    person.getPhone(),
-                                                    age,
-                                                    medicalRecord.orElse(null));
-                                        })
-                                        .toList();
-                                return new PersonsByAddressDTO(address, residents);
-                            })
-                            .toList();
-
-                    return new StationResponseDTO(station, personsByAddress);
-                })
+                .map(this::getPersonsByStation)
                 .toList();
     }
 
@@ -84,9 +69,8 @@ public class FireStationService {
     public void updateFireStation(FireStationParameter fireStationParameter) {
          FireStation fireStation = fireStationRepository.getFireWithAddress(
                  fireStationParameter.getAddress()
-         ).orElseThrow();
+         );
 
             fireStation.setStation(fireStationParameter.getStation());
     }
-
 }

@@ -54,10 +54,10 @@ public class FireStationRepository {
                 .toList();
     }
 
-    public Optional<FireStation> getFireWithAddress(String address) {
+    public FireStation getFireWithAddress(String address) {
         return FIRE_STATIONS.stream()
                 .filter(fs -> fs.getAddress().equals(address))
-                .findFirst();
+                .findFirst().orElseThrow();
     }
 
     public void saveFireStation(FireStation fireStation) {

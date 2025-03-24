@@ -17,9 +17,9 @@ public class MedicalRecordRepository {
         MEDICAL_RECORDS.removeIf(mr -> mr.getFirstName().equals(firstName) && mr.getLastName().equals(lastName));
     }
 
-    public Optional<MedicalRecord> getMedicalRecordWithFirstNameAndLastName(String firstName, String lastName) {
+    public MedicalRecord getMedicalRecordWithFirstNameAndLastName(String firstName, String lastName) {
         return MEDICAL_RECORDS.stream()
                 .filter(mr -> mr.getFirstName().equals(firstName) && mr.getLastName().equals(lastName))
-                .findFirst();
+                .findFirst().orElseThrow();
     }
 }

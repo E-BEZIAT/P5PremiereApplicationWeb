@@ -23,10 +23,10 @@ public class PersonRepository {
                 .toList();
     }
 
-    public Optional<Person> getPersonsWithFirstNameAndLastName(String firstName, String lastName) {
+    public Person getPersonsWithFirstNameAndLastName(String firstName, String lastName) {
         return PERSONS.stream()
                 .filter(p -> p.getFirstName().equals(firstName) && p.getLastName().equals(lastName))
-                .findFirst();
+                .findFirst().orElseThrow();
     }
 
     public List<String> getEmailsFromCity(String city) {

@@ -27,7 +27,7 @@ public class FireStationController {
         return personService.getPeopleByFireStationWithAdultAndChildCount(stationNumber);
     }
 
-    @PatchMapping("/firestation")
+    @PostMapping("/firestation")
     public ResponseEntity<String> addFireStation(@RequestBody FireStationParameter fireStationParameter) {
         fireStationService.addFireStation(fireStationParameter);
         return ResponseEntity.status(HttpStatus.CREATED).body("Personne ajoutée avec succès");

@@ -55,7 +55,7 @@ public class MedicalRecordService {
         MedicalRecord medicalRecord = medicalRecordRepository.getMedicalRecordWithFirstNameAndLastName(
                 medicalRecordParameter.getFirstName(),
                 medicalRecordParameter.getLastName()
-        ).orElseThrow();
+        );
 
             medicalRecord.setBirthdate(medicalRecordParameter.getBirthdate());
             medicalRecord.setMedications(medicalRecordParameter.getMedications());
