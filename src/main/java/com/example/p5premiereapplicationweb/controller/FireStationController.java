@@ -2,12 +2,16 @@ package com.example.p5premiereapplicationweb.controller;
 
 import com.example.p5premiereapplicationweb.model.parameter.FireStationParameter;
 import com.example.p5premiereapplicationweb.model.response.FireStationResponseDTO;
+import com.example.p5premiereapplicationweb.model.response.PhoneAlertResponseDTO;
+import com.example.p5premiereapplicationweb.model.response.StationResponseDTO;
 import com.example.p5premiereapplicationweb.service.FireStationService;
 import com.example.p5premiereapplicationweb.service.PersonService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
+
+import java.util.List;
 
 @RestController
 public class FireStationController {
@@ -25,6 +29,16 @@ public class FireStationController {
     @GetMapping("/firestation")
     public FireStationResponseDTO getPersonsByStation(@RequestParam int stationNumber) {
         return personService.getPeopleByFireStationWithAdultAndChildCount(stationNumber);
+    }
+
+    @GetMapping("/phoneAlert")
+    public PhoneAlertResponseDTO getPhoneNumberByFireStation(@RequestParam int fireStation) {
+        return fireStationService.getListOfPhoneNumbers(fireStation);
+    }
+
+    @GetMapping("/flood/stations")
+    public List<StationResponseDTO> getHousesByStation(@RequestParam List<Integer> stations) {
+        return fireStationService.listOfHouseServedByStation(stations);
     }
 
     @PostMapping("/firestation")

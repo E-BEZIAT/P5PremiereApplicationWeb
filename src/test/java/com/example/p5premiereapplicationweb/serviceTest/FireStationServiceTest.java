@@ -43,7 +43,12 @@ public class FireStationServiceTest {
 
     @BeforeEach
     public void setUp(){
-        fireStationService = new FireStationService(fireStationRepository, personRepository, personService, medicalRecordService);
+        fireStationService = new FireStationService(
+                fireStationRepository,
+                personRepository,
+                personService,
+                medicalRecordService
+        );
     }
 
     @Test
@@ -90,7 +95,8 @@ public class FireStationServiceTest {
 
         fireStationService.deleteFireStation(fireStation.getAddress(), fireStation.getStation());
 
-        verify(fireStationRepository, times(1)).deleteFireStation(fireStation.getAddress(), fireStation.getStation());
+        verify(fireStationRepository, times(1))
+                .deleteFireStation(fireStation.getAddress(), fireStation.getStation());
     }
 
     @Test
@@ -136,8 +142,7 @@ public class FireStationServiceTest {
     public void testListOfHouseServedByStation() {
         List<String> addresses = List.of("123 Fire St", "321 Fire St", "123 St Fire");
 
-        when(fireStationRepository.getAddressByFireStation(anyList()))
-                .thenReturn(addresses);
+        when(fireStationRepository.getAddressByFireStation(anyList())).thenReturn(addresses);
 
         List<StationResponseDTO> result = fireStationService.listOfHouseServedByStation(List.of(1, 2));
 

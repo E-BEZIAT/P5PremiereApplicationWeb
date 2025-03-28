@@ -67,5 +67,7 @@ public class Person {
     public void setEmail(String email) {
         this.email = email;
     }
+
+    //public Person(String firstName, String lastName, String address, String city, int zip, String phone, String email) {}
 }
 

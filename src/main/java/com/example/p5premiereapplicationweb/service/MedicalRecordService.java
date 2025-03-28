@@ -30,12 +30,6 @@ public class MedicalRecordService {
         this.medicalRecordRepository = medicalRecordRepository;
     }
 
-    public Optional<MedicalRecord> getMedicalRecordByName(String firstName, String lastName) {
-        return MEDICAL_RECORDS.stream()
-                .filter(person -> person.getFirstName().equals(firstName) && person.getLastName().equals(lastName))
-                .findFirst();
-    }
-
     public void addMedicalRecord(MedicalRecordParameter medicalRecordParameter) {
         MedicalRecord medicalRecord = new MedicalRecord();
         medicalRecord.setFirstName(medicalRecordParameter.getFirstName());

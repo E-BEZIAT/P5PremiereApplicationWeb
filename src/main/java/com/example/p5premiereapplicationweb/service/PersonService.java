@@ -7,6 +7,7 @@ import com.example.p5premiereapplicationweb.model.SafetyNetData;
 import com.example.p5premiereapplicationweb.model.parameter.PersonParameter;
 import com.example.p5premiereapplicationweb.model.response.*;
 import com.example.p5premiereapplicationweb.repository.FireStationRepository;
+import com.example.p5premiereapplicationweb.repository.MedicalRecordRepository;
 import com.example.p5premiereapplicationweb.repository.PersonRepository;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
@@ -28,9 +29,15 @@ public class PersonService {
     private final MedicalRecordService medicalRecordService;
     private final PersonRepository personRepository;
     private final FireStationRepository fireStationRepository;
+    private final MedicalRecordRepository medicalRecordRepository;
 
     @Autowired
-    public PersonService(SafetyNetData safetyNetData, MedicalRecordService medicalRecordService, PersonRepository personRepository, FireStationRepository fireStationRepository) {
+    public PersonService(SafetyNetData safetyNetData,
+                         MedicalRecordService medicalRecordService,
+                         PersonRepository personRepository,
+                         FireStationRepository fireStationRepository,
+                         MedicalRecordRepository medicalRecordRepository)
+    {
         this.medicalRecordService = medicalRecordService;
         this.personRepository = personRepository;
         this.fireStationRepository = fireStationRepository;
@@ -40,10 +47,14 @@ public class PersonService {
             FIRE_STATIONS = safetyNetData.getFireStations();
             MEDICAL_RECORDS = safetyNetData.getMedicalRecords();
         }
+        this.medicalRecordRepository = medicalRecordRepository;
     }
 
     public int getAge(String firstName, String lastName) {
-        Optional<MedicalRecord> medicalRecordOptional = medicalRecordService.getMedicalRecordByName(firstName, lastName);
+        Optional<MedicalRecord> medicalRecordOptional = medicalRecordRepository.getMedicalRecordByName(
+                firstName,
+                lastName
+        );
 
         if (medicalRecordOptional.isEmpty() || medicalRecordOptional.get().getBirthdate() == null) { //Si pas de personne correspondant, retour 0
             return 0;
@@ -63,7 +74,10 @@ public class PersonService {
                 .map(person -> {
                     int age = getAge(person.getFirstName(), person.getLastName());
                     int fireStationNumber = fireStationRepository.getFireStationByAddress(address);
-                    Optional<MedicalRecord> medicalRecord = medicalRecordService.getMedicalRecordByName(person.getFirstName(), person.getLastName());
+                    Optional<MedicalRecord> medicalRecord = medicalRecordRepository.getMedicalRecordByName(
+                            person.getFirstName(),
+                            person.getLastName()
+                    );
 
                     return new FireResponseDTO(
                             person.getFirstName(),
@@ -122,7 +136,10 @@ public class PersonService {
         return persons.stream()
                 .map(person -> {
                     int age = getAge(person.getFirstName(), person.getLastName());
-                    Optional<MedicalRecord> medicalRecord = medicalRecordService.getMedicalRecordByName(person.getFirstName(), person.getLastName());
+                    Optional<MedicalRecord> medicalRecord = medicalRecordRepository.getMedicalRecordByName(
+                            person.getFirstName(),
+                            person.getLastName()
+                    );
 
                     return new PersonInfoLastNameResponseDTO(
                             person.getLastName(),
@@ -141,7 +158,10 @@ public class PersonService {
     }
 
     public void addPerson (PersonParameter personParameter) {
-        Person existingPerson = personRepository.getPersonsWithFirstNameAndLastName(personParameter.getFirstName(), personParameter.getLastName());
+        Person existingPerson = personRepository.getPersonsWithFirstNameAndLastName(
+                personParameter.getFirstName(),
+                personParameter.getLastName()
+        );
 
         if (existingPerson != null) {
             throw new IllegalArgumentException("Cette personne existe déjà.");
@@ -181,7 +201,10 @@ public class PersonService {
         return residents.stream()
                 .map(person -> {
                     int age = getAge(person.getFirstName(), person.getLastName());
-                    Optional<MedicalRecord> medicalRecord = medicalRecordService.getMedicalRecordByName(person.getFirstName(), person.getLastName());
+                    Optional<MedicalRecord> medicalRecord = medicalRecordRepository.getMedicalRecordByName(
+                            person.getFirstName(),
+                            person.getLastName()
+                    );
 
                     return new PersonInfoDTO(
                             person.getFirstName(),

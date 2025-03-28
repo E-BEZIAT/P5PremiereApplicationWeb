@@ -9,6 +9,14 @@ import static com.example.p5premiereapplicationweb.service.PersonService.MEDICAL
 
 @Service
 public class MedicalRecordRepository {
+
+
+    public Optional<MedicalRecord> getMedicalRecordByName(String firstName, String lastName) {
+        return MEDICAL_RECORDS.stream()
+                .filter(person -> person.getFirstName().equals(firstName) && person.getLastName().equals(lastName))
+                .findFirst();
+    }
+
     public void saveMedicalRecord(MedicalRecord medicalRecord) {
         MEDICAL_RECORDS.add(medicalRecord);
     }

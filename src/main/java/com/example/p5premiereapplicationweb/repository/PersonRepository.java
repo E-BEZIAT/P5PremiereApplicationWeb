@@ -4,7 +4,6 @@ import com.example.p5premiereapplicationweb.model.Person;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
-import java.util.Optional;
 
 import static com.example.p5premiereapplicationweb.service.PersonService.PERSONS;
 
