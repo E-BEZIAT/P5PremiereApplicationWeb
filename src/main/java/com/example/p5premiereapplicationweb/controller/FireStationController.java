@@ -44,7 +44,7 @@ public class FireStationController {
     @PostMapping("/firestation")
     public ResponseEntity<String> addFireStation(@RequestBody FireStationParameter fireStationParameter) {
         fireStationService.addFireStation(fireStationParameter);
-        return ResponseEntity.status(HttpStatus.CREATED).body("Personne ajoutée avec succès");
+        return ResponseEntity.status(HttpStatus.CREATED).body("FireStation ajoutée avec succès");
     }
 
     @DeleteMapping("/firestation")
