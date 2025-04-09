@@ -167,14 +167,15 @@ public class PersonService {
             throw new IllegalArgumentException("Cette personne existe déjà.");
         }
 
-        Person person = new Person();
-        person.setFirstName(personParameter.getFirstName());
-        person.setLastName(personParameter.getLastName());
-        person.setPhone(personParameter.getPhone());
-        person.setEmail(personParameter.getEmail());
-        person.setAddress(personParameter.getAddress());
-        person.setCity(personParameter.getCity());
-        person.setZip(personParameter.getZip());
+        Person person = new Person(
+                personParameter.getFirstName(),
+                personParameter.getLastName(),
+                personParameter.getAddress(),
+                personParameter.getCity(),
+                personParameter.getZip(),
+                personParameter.getPhone(),
+                personParameter.getEmail()
+                );
 
         personRepository.savePerson(person);
     }

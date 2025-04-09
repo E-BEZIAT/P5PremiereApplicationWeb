@@ -118,12 +118,13 @@ public class FireStationServiceTest {
 
     @Test
     public void testGetPersonsByStation() {
-        MedicalRecord medicalRecord = new MedicalRecord();
-        medicalRecord.setFirstName("John");
-        medicalRecord.setLastName("Doe");
-        medicalRecord.setBirthdate("08/05/1996");
-        medicalRecord.setMedications(List.of("Aspirin:500mg"));
-        medicalRecord.setAllergies(List.of("Pollen"));
+        MedicalRecord medicalRecord = new MedicalRecord(
+                "John",
+                "Doe",
+                "08/05/1996",
+                List.of("tradoxidine:400mg"),
+                List.of("illisoxian")
+        );
 
         PersonInfoDTO personInfoDTO = new PersonInfoDTO(
                 "John", "Doe", "1234657890", 30, medicalRecord);

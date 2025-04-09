@@ -31,12 +31,13 @@ public class MedicalRecordService {
     }
 
     public void addMedicalRecord(MedicalRecordParameter medicalRecordParameter) {
-        MedicalRecord medicalRecord = new MedicalRecord();
-        medicalRecord.setFirstName(medicalRecordParameter.getFirstName());
-        medicalRecord.setLastName(medicalRecordParameter.getLastName());
-        medicalRecord.setBirthdate(medicalRecordParameter.getBirthdate());
-        medicalRecord.setMedications(medicalRecordParameter.getMedications());
-        medicalRecord.setAllergies(medicalRecordParameter.getAllergies());
+        MedicalRecord medicalRecord = new MedicalRecord(
+                medicalRecordParameter.getFirstName(),
+                medicalRecordParameter.getLastName(),
+                medicalRecordParameter.getBirthdate(),
+                medicalRecordParameter.getMedications(),
+                medicalRecordParameter.getAllergies()
+        );
 
         medicalRecordRepository.saveMedicalRecord( medicalRecord );
     }

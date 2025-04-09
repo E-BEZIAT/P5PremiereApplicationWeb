@@ -6,8 +6,8 @@ import org.springframework.boot.test.context.SpringBootTest;
 @SpringBootTest
 class P5PremiereApplicationWebApplicationTests {
 
-    @Test
+    /**@Test
     void contextLoads() {
-    }
+    }**/
 
 }

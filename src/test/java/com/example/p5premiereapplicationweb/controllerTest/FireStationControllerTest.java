@@ -49,13 +49,14 @@ public class FireStationControllerTest {
 
     @Test
     public void testGetPersonsByStation() throws Exception {
-        Person person = new Person();
-        person.setFirstName("John");
-        person.setLastName("Smith");
-        person.setAddress("123 Fire St");
-        person.setCity("New York");
-        person.setPhone("1234567890");
-        person.setEmail("john@smith.com");
+        Person person = new Person(
+                "John",
+                "Smith",
+                "123 Fire St",
+                "New York",
+                "1234567890",
+                "john@smith.com"
+        );
 
         FireStationResponseDTO fireStationResponseDTO = new FireStationResponseDTO(List.of(person), 1, 0);
 
@@ -78,13 +79,14 @@ public class FireStationControllerTest {
 
     @Test
     public void testGetPhoneNumberByFireStation() throws Exception {
-        Person person = new Person();
-        person.setFirstName("John");
-        person.setLastName("Smith");
-        person.setAddress("123 Fire St");
-        person.setCity("New York");
-        person.setPhone("1234567890");
-        person.setEmail("john@smith.com");
+        Person person = new Person(
+                "John",
+                "Smith",
+                "123 Fire St",
+                "New York",
+                "1234567890",
+                "john@smith.com"
+        );
 
         PhoneAlertResponseDTO phoneAlertResponseDTO = new PhoneAlertResponseDTO(List.of("1234567890"));
 
@@ -101,20 +103,22 @@ public class FireStationControllerTest {
 
     @Test
     public void testGetHouseByStation() throws Exception {
-        Person person = new Person();
-        person.setFirstName("John");
-        person.setLastName("Smith");
-        person.setAddress("123 Fire St");
-        person.setCity("New York");
-        person.setPhone("1234567890");
-        person.setEmail("john@smith.com");
+        Person person = new Person(
+                "John",
+                "Smith",
+                "123 Fire St",
+                "New York",
+                "1234567890",
+                "john@smith.com"
+        );
 
-        MedicalRecord medicalRecord = new MedicalRecord();
-        medicalRecord.setFirstName("John");
-        medicalRecord.setLastName("Smith");
-        medicalRecord.setBirthdate("05/08/1985");
-        medicalRecord.setAllergies(List.of());
-        medicalRecord.setMedications(List.of());
+        MedicalRecord medicalRecord = new MedicalRecord(
+                "John",
+                "Smith",
+                "05/08/1985",
+                List.of(),
+                List.of()
+        );
 
         when(medicalRecordRepository.getMedicalRecordByName("John", "Smith")).thenReturn(Optional.of(medicalRecord));
 
@@ -128,8 +132,10 @@ public class FireStationControllerTest {
 
         PersonsByAddressDTO personsByAddressDTO = new PersonsByAddressDTO("123 Fire St", personInfoDTO);
 
-        List<StationResponseDTO> stationResponseDTO =
-                Collections.singletonList(new StationResponseDTO(1, List.of(personsByAddressDTO)));
+        List<StationResponseDTO> stationResponseDTO = Collections.singletonList(new StationResponseDTO(
+                1,
+                List.of(personsByAddressDTO))
+        );
 
         when(fireStationService.listOfHouseServedByStation(List.of(1))).thenReturn(stationResponseDTO);
         this.mockMvc.perform(get("/flood/stations")

@@ -55,9 +55,10 @@ public class FireStationService {
     }
 
     public void addFireStation(FireStationParameter fireStationParameter) {
-        FireStation newFireStation = new FireStation();
-        newFireStation.setAddress(fireStationParameter.getAddress());
-        newFireStation.setStation(fireStationParameter.getStation());
+        FireStation newFireStation = new FireStation(
+                fireStationParameter.getAddress(),
+                fireStationParameter.getStation()
+        );
 
         fireStationRepository.saveFireStation(newFireStation);
     }

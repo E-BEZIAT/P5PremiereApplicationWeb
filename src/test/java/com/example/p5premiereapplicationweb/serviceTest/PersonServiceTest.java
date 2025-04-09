@@ -80,14 +80,14 @@ public class PersonServiceTest {
 
     @Test
     public void testDeletePerson() {
-        Person person = new Person();
-        person.setFirstName("John");
-        person.setLastName("Doe");
-        person.setEmail("john@doe.com");
-        person.setAddress("123 Fire St");
-        person.setCity("New York");
-        person.setPhone("1234567890");
-        person.setZip(97451);
+        Person person = new Person(
+                "John",
+                "Doe",
+                "123 Fire St",
+                "New York",
+                "1234567890",
+                "john@doe.com"
+        );
 
         doNothing().when(personRepository).deletePerson(anyString(), anyString());
         personService.deletePerson(person.getFirstName(), person.getLastName());
@@ -97,14 +97,14 @@ public class PersonServiceTest {
 
     @Test
     public void testUpdatePerson() {
-        Person person = new Person();
-        person.setFirstName("John");
-        person.setLastName("Doe");
-        person.setEmail("john@doe.com");
-        person.setAddress("123 Fire St");
-        person.setCity("New York");
-        person.setPhone("1234567890");
-        person.setZip(97451);
+        Person person = new Person(
+                "John",
+                "Doe",
+                "123 Fire St",
+                "New York",
+                "1234567890",
+                "john@doe.com"
+        );
 
         PersonParameter personParameter = new PersonParameter();
         personParameter.setFirstName("John");
@@ -124,21 +124,22 @@ public class PersonServiceTest {
 
     @Test
     public void testGetAge() {
-        Person person = new Person();
-        person.setFirstName("John");
-        person.setLastName("Doe");
-        person.setEmail("john@doe.com");
-        person.setAddress("123 Fire St");
-        person.setCity("New York");
-        person.setPhone("1234567890");
-        person.setZip(97451);
+        Person person = new Person(
+                "John",
+                "Doe",
+                "123 Fire St",
+                "New York",
+                "1234567890",
+                "john@doe.com"
+        );
 
-        MedicalRecord medicalRecord = new MedicalRecord();
-        medicalRecord.setFirstName("John");
-        medicalRecord.setLastName("Doe");
-        medicalRecord.setBirthdate("05/08/1995");
-        medicalRecord.setAllergies(List.of());
-        medicalRecord.setMedications(List.of());
+        MedicalRecord medicalRecord = new MedicalRecord(
+                "John",
+                "Doe",
+                "05/08/1995",
+                List.of(),
+                List.of()
+        );
 
         when(medicalRecordRepository.getMedicalRecordByName("John", "Doe")).thenReturn(Optional.of(medicalRecord));
 
@@ -166,21 +167,22 @@ public class PersonServiceTest {
 
     @Test
     public void testGetPersonsAndInformationsForAddress() {
-        Person person = new Person();
-        person.setFirstName("John");
-        person.setLastName("Doe");
-        person.setEmail("john@doe.com");
-        person.setAddress("123 Fire St");
-        person.setCity("New York");
-        person.setPhone("1234567890");
-        person.setZip(97451);
+        Person person = new Person(
+                "John",
+                "Doe",
+                "123 Fire St",
+                "New York",
+                "1234567890",
+                "john@doe.com"
+        );
 
-        MedicalRecord medicalRecord = new MedicalRecord();
-        medicalRecord.setFirstName("John");
-        medicalRecord.setLastName("Doe");
-        medicalRecord.setBirthdate("05/08/1995");
-        medicalRecord.setAllergies(List.of());
-        medicalRecord.setMedications(List.of());
+        MedicalRecord medicalRecord = new MedicalRecord(
+                "John",
+                "Doe",
+                "05/08/1985",
+                List.of(),
+                List.of()
+        );
 
         when(personRepository.getPersonsWithAddress("123 Fire St")).thenReturn(List.of(person));
         when(medicalRecordRepository.getMedicalRecordByName("John", "Doe")).thenReturn(Optional.of(medicalRecord));
@@ -192,40 +194,46 @@ public class PersonServiceTest {
         assertEquals("John", result.getFirst().getFirstName());
         assertEquals("Doe", result.getFirst().getLastName());
         assertEquals("1234567890", result.getFirst().getPhone());
-        assertEquals(29, result.getFirst().getAge());
+        assertEquals(39, result.getFirst().getAge());
         assertEquals(1, result.getFirst().getFireStationNumber());
         assertEquals(medicalRecord, result.getFirst().getMedicalRecord());
     }
 
     @Test
     public void testGetPeopleByFireStationWithAdultAndChildCount() {
-        Person person1 = new Person();
-        person1.setFirstName("John");
-        person1.setLastName("Doe");
-        person1.setEmail("john@doe.com");
-        person1.setAddress("123 Fire St");
-        person1.setCity("New York");
+        Person person1 = new Person(
+                "John",
+                "Doe",
+                "123 Fire St",
+                "New York",
+                "1234567890",
+                "john@doe.com"
+        );
 
-        Person person2 = new Person();
-        person2.setFirstName("Franklin");
-        person2.setLastName("Doe");
-        person2.setEmail("franklin@doe.com");
-        person2.setAddress("123 Fire St");
-        person2.setCity("New York");
+        Person person2 = new Person(
+                "Franklin",
+                "Doe",
+                "123 Fire St",
+                "New York",
+                "0987654321",
+                "franklin@doe.com"
+        );
 
-        MedicalRecord medicalRecord1 = new MedicalRecord();
-        medicalRecord1.setFirstName("John");
-        medicalRecord1.setLastName("Doe");
-        medicalRecord1.setBirthdate("05/08/1985");
-        medicalRecord1.setAllergies(List.of());
-        medicalRecord1.setMedications(List.of());
+        MedicalRecord medicalRecord1 = new MedicalRecord(
+                "John",
+                "Doe",
+                "05/08/1985",
+                List.of(),
+                List.of()
+        );
 
-        MedicalRecord medicalRecord2 = new MedicalRecord();
-        medicalRecord2.setFirstName("Franklin");
-        medicalRecord2.setLastName("Doe");
-        medicalRecord2.setBirthdate("07/10/2015");
-        medicalRecord2.setAllergies(List.of());
-        medicalRecord2.setMedications(List.of());
+        MedicalRecord medicalRecord2 = new MedicalRecord(
+                "Franklin",
+                "Doe",
+                "07/10/2015",
+                List.of(),
+                List.of()
+        );
 
         when(medicalRecordRepository.getMedicalRecordByName("John", "Doe")).thenReturn(Optional.of(medicalRecord1));
         when(medicalRecordRepository.getMedicalRecordByName("Franklin", "Doe")).thenReturn(Optional.of(medicalRecord2));
@@ -247,29 +255,39 @@ public class PersonServiceTest {
 
     @Test
     public void testGetListOfChildAlerts() {
-        Person person1 = new Person();
-        person1.setFirstName("John");
-        person1.setLastName("Doe");
-        person1.setAddress("123 Fire St");
+        Person person1 = new Person(
+                "John",
+                "Doe",
+                "123 Fire St",
+                "New York",
+                "1234567890",
+                "john@doe.com"
+        );
 
-        Person person2 = new Person();
-        person2.setFirstName("Franklin");
-        person2.setLastName("Doe");
-        person2.setAddress("123 Fire St");
+        Person person2 = new Person(
+                "Franklin",
+                "Doe",
+                "123 Fire St",
+                "New York",
+                "0987654321",
+                "franklin@doe.com"
+        );
 
-        MedicalRecord medicalRecord1 = new MedicalRecord();
-        medicalRecord1.setFirstName("John");
-        medicalRecord1.setLastName("Doe");
-        medicalRecord1.setBirthdate("05/08/1985");
-        medicalRecord1.setAllergies(List.of());
-        medicalRecord1.setMedications(List.of());
+        MedicalRecord medicalRecord1 = new MedicalRecord(
+                "John",
+                "Doe",
+                "05/08/1985",
+                List.of(),
+                List.of()
+        );
 
-        MedicalRecord medicalRecord2 = new MedicalRecord();
-        medicalRecord2.setFirstName("Franklin");
-        medicalRecord2.setLastName("Doe");
-        medicalRecord2.setBirthdate("07/10/2015");
-        medicalRecord2.setAllergies(List.of());
-        medicalRecord2.setMedications(List.of());
+        MedicalRecord medicalRecord2 = new MedicalRecord(
+                "Franklin",
+                "Doe",
+                "07/10/2015",
+                List.of(),
+                List.of()
+        );
 
         when(medicalRecordRepository.getMedicalRecordByName("John", "Doe")).thenReturn(Optional.of(medicalRecord1));
         when(medicalRecordRepository.getMedicalRecordByName("Franklin", "Doe")).thenReturn(Optional.of(medicalRecord2));
@@ -290,17 +308,22 @@ public class PersonServiceTest {
 
     @Test
     public void testGetListOfChildAlertsWithoutChildren() {
-        Person person1 = new Person();
-        person1.setFirstName("John");
-        person1.setLastName("Doe");
-        person1.setAddress("123 Fire St");
+        Person person1 = new Person(
+                "John",
+                "Doe",
+                "123 Fire St",
+                "New York",
+                "1234567890",
+                "john@doe.com"
+        );
 
-        MedicalRecord medicalRecord1 = new MedicalRecord();
-        medicalRecord1.setFirstName("John");
-        medicalRecord1.setLastName("Doe");
-        medicalRecord1.setBirthdate("05/08/1985");
-        medicalRecord1.setAllergies(List.of());
-        medicalRecord1.setMedications(List.of());
+        MedicalRecord medicalRecord1 = new MedicalRecord(
+                "John",
+                "Doe",
+                "05/08/1985",
+                List.of(),
+                List.of()
+        );
 
         when(medicalRecordRepository.getMedicalRecordByName("John", "Doe")).thenReturn(Optional.of(medicalRecord1));
         when(personRepository.getPersonsWithAddress("123 Fire St")).thenReturn(List.of(person1));
@@ -312,18 +335,22 @@ public class PersonServiceTest {
 
     @Test
     public void testGetListOfInfoFromLastName() {
-        Person person1 = new Person();
-        person1.setFirstName("John");
-        person1.setLastName("Doe");
-        person1.setAddress("123 Fire St");
-        person1.setEmail("john@doe.com");
+        Person person1 = new Person(
+                "John",
+                "Doe",
+                "123 Fire St",
+                "New York",
+                "1234567890",
+                "john@doe.com"
+        );
 
-        MedicalRecord medicalRecord1 = new MedicalRecord();
-        medicalRecord1.setFirstName("John");
-        medicalRecord1.setLastName("Doe");
-        medicalRecord1.setBirthdate("05/08/1985");
-        medicalRecord1.setAllergies(List.of());
-        medicalRecord1.setMedications(List.of());
+        MedicalRecord medicalRecord1 = new MedicalRecord(
+                "John",
+                "Doe",
+                "05/08/1985",
+                List.of(),
+                List.of()
+        );
 
         when(medicalRecordRepository.getMedicalRecordByName("John", "Doe")).thenReturn(Optional.of(medicalRecord1));
         when(personRepository.getPersonsWithLastName("Doe")).thenReturn(List.of(person1));
@@ -341,17 +368,23 @@ public class PersonServiceTest {
 
     @Test
     public void testGetAllEmailsFromCity() {
-        Person person1 = new Person();
-        person1.setFirstName("John");
-        person1.setLastName("Doe");
-        person1.setEmail("john@doe.com");
-        person1.setCity("New York");
+        Person person1 = new Person(
+                "John",
+                "Doe",
+                "123 Fire St",
+                "New York",
+                "1234567890",
+                "john@doe.com"
+        );
 
-        Person person2 = new Person();
-        person2.setFirstName("Jane");
-        person2.setLastName("Doe");
-        person2.setEmail("jane@doe.com");
-        person2.setCity("New York");
+        Person person2 = new Person(
+                "Jane",
+                "Doe",
+                "123 Fire St",
+                "New York",
+                "0987654321",
+                "jane@doe.com"
+        );
 
         when(personRepository.getEmailsFromCity("New York")).thenReturn(List.of(person1.getEmail(), person2.getEmail()));
 
@@ -365,32 +398,39 @@ public class PersonServiceTest {
 
     @Test
     public void testGetListOfResidents() {
-        Person person1 = new Person();
-        person1.setFirstName("John");
-        person1.setLastName("Doe");
-        person1.setAddress("123 Fire St");
-        person1.setPhone("1234567890");
-        person1.setEmail("john@doe.com");
+        Person person1 = new Person(
+                "John",
+                "Doe",
+                "123 Fire St",
+                "New York",
+                "1234567890",
+                "john@doe.com"
+        );
 
-        Person person2 = new Person();
-        person2.setFirstName("Jane");
-        person2.setLastName("Doe");
-        person2.setAddress("123 Fire St");
-        person2.setPhone("0987654321");
-        person2.setEmail("jane@doe.com");
+        Person person2 = new Person(
+                "Jane",
+                "Doe",
+                "123 Fire St",
+                "New York",
+                "0987654321",
+                "jane@doe.com"
+        );
 
-        MedicalRecord medicalRecord1 = new MedicalRecord();
-        medicalRecord1.setFirstName("John");
-        medicalRecord1.setLastName("Doe");
-        medicalRecord1.setBirthdate("05/08/1985");
-        medicalRecord1.setAllergies(List.of());
-        medicalRecord1.setMedications(List.of());
+        MedicalRecord medicalRecord1 = new MedicalRecord(
+                "John",
+                "Doe",
+                "05/08/1985",
+                List.of(),
+                List.of()
+        );
 
-        MedicalRecord medicalRecord2 = new MedicalRecord();
-        medicalRecord2.setFirstName("Jane");
-        medicalRecord2.setLastName("Doe");
-        medicalRecord2.setBirthdate("12/02/1986");
-        medicalRecord2.setAllergies(List.of());
+        MedicalRecord medicalRecord2 = new MedicalRecord(
+                "Jane",
+                "Doe",
+                "12/02/1986",
+                List.of(),
+                List.of()
+        );
 
         when(medicalRecordRepository.getMedicalRecordByName("John", "Doe")).thenReturn(Optional.of(medicalRecord1));
         when(medicalRecordRepository.getMedicalRecordByName("Jane", "Doe")).thenReturn(Optional.of(medicalRecord2));

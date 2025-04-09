@@ -61,12 +61,13 @@ public class MedicalRecordServiceTest {
 
     @Test
     public void testDeleteMedicalRecord() {
-        MedicalRecord medicalRecord = new MedicalRecord();
-        medicalRecord.setFirstName("John");
-        medicalRecord.setLastName("Doe");
-        medicalRecord.setBirthdate("08/05/1996");
-        medicalRecord.setMedications(List.of("tradoxidine:400mg"));
-        medicalRecord.setAllergies(List.of("illisoxian"));
+        MedicalRecord medicalRecord = new MedicalRecord(
+                "John",
+                "Doe",
+                "08/05/1996",
+                List.of("tradoxidine:400mg"),
+                List.of("illisoxian")
+        );
 
         doNothing().when(medicalRecordRepository).deleteMedicalRecord(anyString(), anyString());
 
@@ -77,12 +78,13 @@ public class MedicalRecordServiceTest {
 
     @Test
     public void testUpdateMedicalRecord() {
-        MedicalRecord medicalRecord = new MedicalRecord();
-        medicalRecord.setFirstName("John");
-        medicalRecord.setLastName("Doe");
-        medicalRecord.setBirthdate("08/05/1996");
-        medicalRecord.setMedications(List.of("tradoxidine:400mg"));
-        medicalRecord.setAllergies(List.of("illisoxian"));
+        MedicalRecord medicalRecord = new MedicalRecord(
+                "John",
+                "Doe",
+                "08/05/1996",
+                List.of("tradoxidine:400mg"),
+                List.of("illisoxian")
+        );
 
         MedicalRecordParameter parameter = new MedicalRecordParameter();
         parameter.setFirstName("John");
