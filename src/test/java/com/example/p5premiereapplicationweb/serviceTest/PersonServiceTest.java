@@ -12,16 +12,18 @@ import com.example.p5premiereapplicationweb.service.MedicalRecordService;
 import com.example.p5premiereapplicationweb.service.PersonService;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
-import org.mockito.*;
+import org.mockito.ArgumentCaptor;
+import org.mockito.Mock;
+import org.mockito.MockitoAnnotations;
 
 import java.time.LocalDate;
 import java.time.Period;
 import java.time.format.DateTimeFormatter;
-import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
 
-import static org.junit.jupiter.api.Assertions.*;
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.ArgumentMatchers.anyString;
 import static org.mockito.Mockito.*;
@@ -48,12 +50,19 @@ public class PersonServiceTest {
 
     @BeforeEach
     public void setUp() {
+
         MockitoAnnotations.openMocks(this);
-        personService = new PersonService(safetyNetData, medicalRecordService, personRepository, fireStationRepository, medicalRecordRepository);
+        personService = new PersonService(
+                safetyNetData,
+                personRepository,
+                fireStationRepository,
+                medicalRecordRepository
+        );
     }
 
     @Test
     public void addPersonTest() {
+
         PersonParameter personParameter = new PersonParameter();
         personParameter.setFirstName("John");
         personParameter.setLastName("Doe");
@@ -80,6 +89,7 @@ public class PersonServiceTest {
 
     @Test
     public void testDeletePerson() {
+
         Person person = new Person(
                 "John",
                 "Doe",
@@ -92,11 +102,13 @@ public class PersonServiceTest {
         doNothing().when(personRepository).deletePerson(anyString(), anyString());
         personService.deletePerson(person.getFirstName(), person.getLastName());
 
-        verify(personRepository, times(1)).deletePerson(person.getFirstName(), person.getLastName());
+        verify(personRepository, times(1))
+                .deletePerson(person.getFirstName(), person.getLastName());
     }
 
     @Test
     public void testUpdatePerson() {
+
         Person person = new Person(
                 "John",
                 "Doe",
@@ -124,14 +136,6 @@ public class PersonServiceTest {
 
     @Test
     public void testGetAge() {
-        Person person = new Person(
-                "John",
-                "Doe",
-                "123 Fire St",
-                "New York",
-                "1234567890",
-                "john@doe.com"
-        );
 
         MedicalRecord medicalRecord = new MedicalRecord(
                 "John",
@@ -158,6 +162,7 @@ public class PersonServiceTest {
 
     @Test
     public void testGetAgeWhenMedicalRecordIsNull() {
+
         when(medicalRecordRepository.getMedicalRecordByName(null, null)).thenReturn(Optional.empty());
 
         int actualAge = personService.getAge(null, null);
@@ -167,6 +172,7 @@ public class PersonServiceTest {
 
     @Test
     public void testGetPersonsAndInformationsForAddress() {
+
         Person person = new Person(
                 "John",
                 "Doe",
@@ -201,6 +207,7 @@ public class PersonServiceTest {
 
     @Test
     public void testGetPeopleByFireStationWithAdultAndChildCount() {
+
         Person person1 = new Person(
                 "John",
                 "Doe",
@@ -255,6 +262,7 @@ public class PersonServiceTest {
 
     @Test
     public void testGetListOfChildAlerts() {
+
         Person person1 = new Person(
                 "John",
                 "Doe",
@@ -308,6 +316,7 @@ public class PersonServiceTest {
 
     @Test
     public void testGetListOfChildAlertsWithoutChildren() {
+
         Person person1 = new Person(
                 "John",
                 "Doe",
@@ -335,6 +344,7 @@ public class PersonServiceTest {
 
     @Test
     public void testGetListOfInfoFromLastName() {
+
         Person person1 = new Person(
                 "John",
                 "Doe",
@@ -368,6 +378,7 @@ public class PersonServiceTest {
 
     @Test
     public void testGetAllEmailsFromCity() {
+
         Person person1 = new Person(
                 "John",
                 "Doe",
@@ -386,7 +397,8 @@ public class PersonServiceTest {
                 "jane@doe.com"
         );
 
-        when(personRepository.getEmailsFromCity("New York")).thenReturn(List.of(person1.getEmail(), person2.getEmail()));
+        when(personRepository.getEmailsFromCity("New York"))
+                .thenReturn(List.of(person1.getEmail(), person2.getEmail()));
 
         CommunityEmailResponseDTO result = personService.getAllEmailsFromCity("New York");
 
@@ -398,6 +410,7 @@ public class PersonServiceTest {
 
     @Test
     public void testGetListOfResidents() {
+
         Person person1 = new Person(
                 "John",
                 "Doe",

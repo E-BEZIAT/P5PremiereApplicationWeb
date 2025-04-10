@@ -8,9 +8,11 @@ public class CommunityEmailResponseDTO {
     public CommunityEmailResponseDTO(List<String> email) {
         this.email = email;
     }
+
     public List<String> getEmail() {
         return email;
     }
+
     public void setEmail(List<String> email) {
         this.email = email;
     }

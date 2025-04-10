@@ -1,7 +1,6 @@
 package com.example.p5premiereapplicationweb.controllerTest;
 
 import com.example.p5premiereapplicationweb.controller.FireStationController;
-import com.example.p5premiereapplicationweb.model.FireStation;
 import com.example.p5premiereapplicationweb.model.MedicalRecord;
 import com.example.p5premiereapplicationweb.model.Person;
 import com.example.p5premiereapplicationweb.model.parameter.FireStationParameter;
@@ -11,16 +10,12 @@ import com.example.p5premiereapplicationweb.service.FireStationService;
 import com.example.p5premiereapplicationweb.service.PersonService;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import org.junit.jupiter.api.Test;
-import org.mockito.InjectMocks;
-import org.mockito.Mock;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.autoconfigure.web.servlet.WebMvcTest;
 import org.springframework.boot.test.mock.mockito.MockBean;
 import org.springframework.http.MediaType;
 import org.springframework.test.web.servlet.MockMvc;
-import org.springframework.test.web.servlet.ResultMatcher;
 
-import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
 import java.util.Optional;
@@ -28,8 +23,8 @@ import java.util.Optional;
 import static org.mockito.Mockito.doNothing;
 import static org.mockito.Mockito.when;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.*;
-import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.content;
 import static org.springframework.test.web.servlet.result.MockMvcResultHandlers.print;
+import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.content;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
 @WebMvcTest(FireStationController.class)
@@ -49,6 +44,7 @@ public class FireStationControllerTest {
 
     @Test
     public void testGetPersonsByStation() throws Exception {
+
         Person person = new Person(
                 "John",
                 "Smith",
@@ -58,9 +54,14 @@ public class FireStationControllerTest {
                 "john@smith.com"
         );
 
-        FireStationResponseDTO fireStationResponseDTO = new FireStationResponseDTO(List.of(person), 1, 0);
+        FireStationResponseDTO fireStationResponseDTO = new FireStationResponseDTO(
+                List.of(person),
+                1,
+                0
+        );
 
-        when(personService.getPeopleByFireStationWithAdultAndChildCount(1)).thenReturn(fireStationResponseDTO);
+        when(personService.getPeopleByFireStationWithAdultAndChildCount(1))
+                .thenReturn(fireStationResponseDTO);
         this.mockMvc.perform(get("/firestation")
                 .param("stationNumber", "1"))
                 .andDo(print())
@@ -79,14 +80,6 @@ public class FireStationControllerTest {
 
     @Test
     public void testGetPhoneNumberByFireStation() throws Exception {
-        Person person = new Person(
-                "John",
-                "Smith",
-                "123 Fire St",
-                "New York",
-                "1234567890",
-                "john@smith.com"
-        );
 
         PhoneAlertResponseDTO phoneAlertResponseDTO = new PhoneAlertResponseDTO(List.of("1234567890"));
 
@@ -103,14 +96,6 @@ public class FireStationControllerTest {
 
     @Test
     public void testGetHouseByStation() throws Exception {
-        Person person = new Person(
-                "John",
-                "Smith",
-                "123 Fire St",
-                "New York",
-                "1234567890",
-                "john@smith.com"
-        );
 
         MedicalRecord medicalRecord = new MedicalRecord(
                 "John",
@@ -170,6 +155,7 @@ public class FireStationControllerTest {
 
     @Test
     public void testAddFireStation() throws Exception {
+
         FireStationParameter fireStationParameter = new FireStationParameter();
         fireStationParameter.setAddress("123 Fire St");
         fireStationParameter.setStation(4);
@@ -189,6 +175,7 @@ public class FireStationControllerTest {
 
     @Test
     public void testDeleteFireStation() throws Exception {
+
         doNothing().when(fireStationService).deleteFireStation("123 Fire St", 4);
 
         this.mockMvc.perform(delete("/firestation")
@@ -200,6 +187,7 @@ public class FireStationControllerTest {
 
     @Test
     public void testUpdateFireStation() throws Exception {
+
         FireStationParameter fireStationParameter = new FireStationParameter();
         fireStationParameter.setAddress("123 Fire St");
         fireStationParameter.setStation(4);
@@ -215,5 +203,4 @@ public class FireStationControllerTest {
                 .andDo(print())
                 .andExpect(status().isOk());
     }
-
 }

@@ -3,7 +3,6 @@ package com.example.p5premiereapplicationweb.repositoryTest;
 import com.example.p5premiereapplicationweb.model.FireStation;
 import com.example.p5premiereapplicationweb.model.MedicalRecord;
 import com.example.p5premiereapplicationweb.model.Person;
-import com.example.p5premiereapplicationweb.repository.FireStationRepository;
 import com.example.p5premiereapplicationweb.repository.MedicalRecordRepository;
 import com.example.p5premiereapplicationweb.service.PersonService;
 import org.junit.jupiter.api.AfterEach;
@@ -16,7 +15,8 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
 
-import static org.junit.jupiter.api.Assertions.*;
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertNotNull;
 
 @ExtendWith(MockitoExtension.class)
 public class MedicalRecordRepositoryTest {
@@ -27,6 +27,7 @@ public class MedicalRecordRepositoryTest {
 
     @BeforeEach
     public void setUp() throws Exception {
+
         medicalRecordRepository = new MedicalRecordRepository();
 
         FireStation fireStation1 = new FireStation("Av de France", 10);
@@ -34,13 +35,39 @@ public class MedicalRecordRepositoryTest {
 
         PersonService.FIRE_STATIONS = new ArrayList<>(List.of(fireStation1, fireStation2));
 
-        Person person1 = new Person("John", "Doe", "Av de France", "Paris", "1234567890", "johnDoe@gmail.com");
-        Person person2 = new Person("Jane", "Doe", "Av de La Paix", "Paris", "0987654321", "janeDoe@gmail.com");
+        Person person1 = new Person(
+                "John",
+                "Doe",
+                "Av de France",
+                "Paris",
+                "1234567890",
+                "johnDoe@gmail.com"
+        );
+        Person person2 = new Person(
+                "Jane",
+                "Doe",
+                "Av de La Paix",
+                "Paris",
+                "0987654321",
+                "janeDoe@gmail.com"
+        );
 
         PersonService.PERSONS = List.of(person1, person2);
 
-        MedicalRecord medicalRecord1 = new MedicalRecord("John", "Doe", "08/05/1985", List.of("Doliprane"), List.of());
-        MedicalRecord medicalRecord2 = new MedicalRecord("Jane", "Doe", "12/02/1986", List.of(), List.of("Peanut", "Banana"));
+        MedicalRecord medicalRecord1 = new MedicalRecord(
+                "John",
+                "Doe",
+                "08/05/1985",
+                List.of("Doliprane"),
+                List.of()
+        );
+        MedicalRecord medicalRecord2 = new MedicalRecord(
+                "Jane",
+                "Doe",
+                "12/02/1986",
+                List.of(),
+                List.of("Peanut", "Banana")
+        );
 
         PersonService.MEDICAL_RECORDS = new ArrayList<>(List.of(medicalRecord1, medicalRecord2));
 
@@ -49,11 +76,13 @@ public class MedicalRecordRepositoryTest {
 
     @AfterEach
     public void tearDown() throws Exception {
+
         PersonService.MEDICAL_RECORDS = new ArrayList<>(originalMedicalRecords);
     }
 
     @Test
     public void testGetMedicalRecordByName() {
+
         Optional<MedicalRecord> result = medicalRecordRepository.getMedicalRecordByName("Jane", "Doe");
 
         assertNotNull(result);
@@ -64,6 +93,7 @@ public class MedicalRecordRepositoryTest {
 
     @Test
     public void testGetMedicalRecordWithFirstNameAndLastName() {
+
         MedicalRecord result = medicalRecordRepository.getMedicalRecordWithFirstNameAndLastName("John", "Doe");
 
         assertNotNull(result);
@@ -74,7 +104,14 @@ public class MedicalRecordRepositoryTest {
 
     @Test
     public void testSaveMedicalRecord() {
-        MedicalRecord medicalRecord = new MedicalRecord("Franklin", "Doe", "06/01/2015", List.of(), List.of("cramberry"));
+
+        MedicalRecord medicalRecord = new MedicalRecord(
+                "Franklin",
+                "Doe",
+                "06/01/2015",
+                List.of(),
+                List.of("cramberry")
+        );
         medicalRecordRepository.saveMedicalRecord(medicalRecord);
 
         assertEquals(3, PersonService.MEDICAL_RECORDS.size());
@@ -84,6 +121,7 @@ public class MedicalRecordRepositoryTest {
 
     @Test
     public void testDeleteMedicalRecord() {
+
         medicalRecordRepository.deleteMedicalRecord("John", "Doe");
 
         assertEquals(1, PersonService.MEDICAL_RECORDS.size());

@@ -12,7 +12,6 @@ import org.mockito.ArgumentCaptor;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
 
-import java.util.ArrayList;
 import java.util.List;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
@@ -34,10 +33,13 @@ public class MedicalRecordServiceTest {
 
     @BeforeEach
     public void setUp() {
+
         medicalRecordService = new MedicalRecordService(safetyNetData, medicalRecordRepository);
     }
+
     @Test
     public void testAddMedicalRecord() {
+
         MedicalRecordParameter parameter = new MedicalRecordParameter();
         parameter.setFirstName("John");
         parameter.setLastName("Doe");
@@ -61,6 +63,7 @@ public class MedicalRecordServiceTest {
 
     @Test
     public void testDeleteMedicalRecord() {
+
         MedicalRecord medicalRecord = new MedicalRecord(
                 "John",
                 "Doe",
@@ -78,6 +81,7 @@ public class MedicalRecordServiceTest {
 
     @Test
     public void testUpdateMedicalRecord() {
+
         MedicalRecord medicalRecord = new MedicalRecord(
                 "John",
                 "Doe",

@@ -1,7 +1,6 @@
 package com.example.p5premiereapplicationweb.model;
 
 import com.fasterxml.jackson.annotation.JsonProperty;
-import lombok.Data;
 import org.springframework.stereotype.Component;
 
 import java.util.List;

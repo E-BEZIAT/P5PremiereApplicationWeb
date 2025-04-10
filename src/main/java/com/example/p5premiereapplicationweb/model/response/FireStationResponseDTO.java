@@ -4,6 +4,7 @@ import com.example.p5premiereapplicationweb.model.Person;
 import lombok.ToString;
 
 import java.util.List;
+
 @ToString
 public class FireStationResponseDTO {
     private List<Person> persons;
@@ -15,6 +16,7 @@ public class FireStationResponseDTO {
         this.adultCount = adultCount;
         this.childCount = childCount;
     }
+
     public List<Person> getPersons() {
         return persons;
     }

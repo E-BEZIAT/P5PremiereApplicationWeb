@@ -59,4 +59,7 @@ public class MedicalRecord {
         this.medications = medications;
         this.allergies = allergies;
     }
+
+    public MedicalRecord() {
+    }
 }

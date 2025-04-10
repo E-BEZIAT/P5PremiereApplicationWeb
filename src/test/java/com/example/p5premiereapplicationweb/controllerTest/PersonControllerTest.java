@@ -46,6 +46,7 @@ public class PersonControllerTest {
 
     @Test
     public void testAddPerson() throws Exception {
+
         PersonParameter personParameter = new PersonParameter();
         personParameter.setFirstName("John");
         personParameter.setLastName("Doe");
@@ -69,6 +70,7 @@ public class PersonControllerTest {
 
     @Test
     public void testDeletePerson() throws Exception {
+
         doNothing().when(personService).deletePerson("John", "Doe");
 
         this.mockMvc.perform(delete("/person")
@@ -80,6 +82,7 @@ public class PersonControllerTest {
 
     @Test
     public void testUpdatePerson() throws Exception {
+
         PersonParameter personParameter = new PersonParameter();
         personParameter.setFirstName("John");
         personParameter.setLastName("Doe");
@@ -102,6 +105,7 @@ public class PersonControllerTest {
 
     @Test
     public void testGetPersonInfoLastName() throws Exception {
+
         MedicalRecord medicalRecord = new MedicalRecord(
                 "John",
                 "Doe",
@@ -141,6 +145,7 @@ public class PersonControllerTest {
 
     @Test
     public void testGetChildByAddress() throws Exception {
+
         Person person = new Person(
                 "John",
                 "Doe",
@@ -189,6 +194,7 @@ public class PersonControllerTest {
 
     @Test
     public void testGetCommunityEmail() throws Exception {
+
         CommunityEmailResponseDTO communityEmailResponseDTO = new CommunityEmailResponseDTO(List.of(
                 "john.doe@gmail.com",
                 "jane.doe@gmail.com",
@@ -214,6 +220,7 @@ public class PersonControllerTest {
 
     @Test
     public void testGetPersonsInformationsByAddress() throws Exception {
+
         MedicalRecord medicalRecord = new MedicalRecord(
                 "John",
                 "Doe",

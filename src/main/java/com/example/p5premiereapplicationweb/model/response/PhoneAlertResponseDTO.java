@@ -14,8 +14,8 @@ public class PhoneAlertResponseDTO {
     public List<String> getPhoneNumbersList() {
         return phoneNumbersList;
     }
+
     public void setPhoneNumbersList(List<String> phoneNumbersList) {
         this.phoneNumbersList = phoneNumbersList;
     }
-
 }

@@ -1,9 +1,6 @@
 package com.example.p5premiereapplicationweb.model.response;
 
 import com.example.p5premiereapplicationweb.model.MedicalRecord;
-import com.example.p5premiereapplicationweb.model.Person;
-
-import java.util.List;
 
 public class PersonInfoLastNameResponseDTO {
     private String lastName;
@@ -12,7 +9,12 @@ public class PersonInfoLastNameResponseDTO {
     private String email;
     private MedicalRecord medicalRecord;
 
-    public PersonInfoLastNameResponseDTO(String lastName, String address, int age, String email, MedicalRecord medicalRecord) {
+    public PersonInfoLastNameResponseDTO(String lastName,
+                                         String address,
+                                         int age,
+                                         String email,
+                                         MedicalRecord medicalRecord
+    ) {
         this.lastName = lastName;
         this.address = address;
         this.age = age;

@@ -2,6 +2,7 @@ package com.example.p5premiereapplicationweb.model.response;
 
 import com.example.p5premiereapplicationweb.model.MedicalRecord;
 import lombok.ToString;
+
 @ToString
 public class FireResponseDTO {
     private String firstName;
@@ -11,7 +12,13 @@ public class FireResponseDTO {
     private int fireStationNumber;
     private MedicalRecord medicalRecord;
 
-     public FireResponseDTO(String firstName, String lastName, String phone, int age, int fireStationNumber, MedicalRecord medicalRecord) {
+     public FireResponseDTO(String firstName,
+                            String lastName,
+                            String phone,
+                            int age,
+                            int fireStationNumber,
+                            MedicalRecord medicalRecord
+     ) {
          this.firstName = firstName;
          this.lastName = lastName;
          this.phone = phone;
@@ -19,6 +26,7 @@ public class FireResponseDTO {
          this.fireStationNumber = fireStationNumber;
          this.medicalRecord = medicalRecord;
     }
+
     public String getFirstName() {
          return firstName;
     }

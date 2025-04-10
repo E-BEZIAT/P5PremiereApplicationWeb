@@ -4,6 +4,7 @@ import lombok.ToString;
 
 @ToString
 public class Person {
+
     private String firstName;
     private String lastName;
     private String address;
@@ -68,7 +69,14 @@ public class Person {
         this.email = email;
     }
 
-    public Person(String firstName, String lastName, String address, String city, int zip, String phone, String email) {
+    public Person(String firstName,
+                  String lastName,
+                  String address,
+                  String city,
+                  int zip,
+                  String phone,
+                  String email
+    ) {
         this.firstName = firstName;
         this.lastName = lastName;
         this.address = address;
@@ -86,5 +94,7 @@ public class Person {
         this.phone = phone;
         this.email = email;
     }
+
+    public Person() {}
 }
 

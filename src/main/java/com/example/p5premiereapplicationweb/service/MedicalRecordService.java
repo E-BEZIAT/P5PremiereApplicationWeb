@@ -10,7 +10,6 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
-import java.util.Optional;
 
 @Service
 public class MedicalRecordService {
@@ -30,6 +29,10 @@ public class MedicalRecordService {
         this.medicalRecordRepository = medicalRecordRepository;
     }
 
+    /**
+     * Save a new MedicalRecord in the list
+     * @param medicalRecordParameter
+     */
     public void addMedicalRecord(MedicalRecordParameter medicalRecordParameter) {
         MedicalRecord medicalRecord = new MedicalRecord(
                 medicalRecordParameter.getFirstName(),
@@ -38,23 +41,29 @@ public class MedicalRecordService {
                 medicalRecordParameter.getMedications(),
                 medicalRecordParameter.getAllergies()
         );
-
         medicalRecordRepository.saveMedicalRecord( medicalRecord );
     }
 
+    /**
+     * Delete a MedicalRecord from a list
+     * @param firstName
+     * @param lastName
+     */
     public void deleteMedicalRecord(String firstName, String lastName) {
         medicalRecordRepository.deleteMedicalRecord(firstName, lastName);
     }
 
+    /**
+     * Update a MedicalRecord from a list
+     * @param medicalRecordParameter
+     */
     public void updateMedicalRecord(MedicalRecordParameter medicalRecordParameter) {
         MedicalRecord medicalRecord = medicalRecordRepository.getMedicalRecordWithFirstNameAndLastName(
                 medicalRecordParameter.getFirstName(),
                 medicalRecordParameter.getLastName()
         );
-
-            medicalRecord.setBirthdate(medicalRecordParameter.getBirthdate());
-            medicalRecord.setMedications(medicalRecordParameter.getMedications());
-            medicalRecord.setAllergies(medicalRecordParameter.getAllergies());
-
+        medicalRecord.setBirthdate(medicalRecordParameter.getBirthdate());
+        medicalRecord.setMedications(medicalRecordParameter.getMedications());
+        medicalRecord.setAllergies(medicalRecordParameter.getAllergies());
     }
 }

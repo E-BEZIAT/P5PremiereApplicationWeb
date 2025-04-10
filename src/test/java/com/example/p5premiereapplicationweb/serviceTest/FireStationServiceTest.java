@@ -43,24 +43,20 @@ public class FireStationServiceTest {
 
     @BeforeEach
     public void setUp(){
+
         fireStationService = new FireStationService(
                 fireStationRepository,
-                personRepository,
-                personService,
-                medicalRecordService
+                personService
         );
     }
 
     @Test
     public void getListOfPhoneNumbersTest() {
-        //GIVEN
 
-        //WHEN
         when(fireStationRepository.getPhoneNumberWithFireStations(2))
                 .thenReturn(List.of("1234567890", "9876543210"));
         PhoneAlertResponseDTO result = fireStationService.getListOfPhoneNumbers(2);
 
-        //THEN
         assertNotNull(result);
         verify(fireStationRepository, times(1)).getPhoneNumberWithFireStations(2);
         assertEquals(2, result.getPhoneNumbersList().size());
@@ -68,17 +64,15 @@ public class FireStationServiceTest {
 
     @Test
     public void addFireStationTest() {
-        //GIVEN
+
         FireStationParameter fireStationParameter = new FireStationParameter();
         fireStationParameter.setAddress("123 Fire St");
         fireStationParameter.setStation(1);
         ArgumentCaptor<FireStation> captor = ArgumentCaptor.forClass(FireStation.class);
 
-        //WHEN
         doNothing().when(fireStationRepository).saveFireStation(any(FireStation.class));
         fireStationService.addFireStation(fireStationParameter);
 
-        //THEN
         verify(fireStationRepository).saveFireStation(captor.capture());
         FireStation capturedFireStation = captor.getValue();
         assertEquals("123 Fire St", capturedFireStation.getAddress());
@@ -87,6 +81,7 @@ public class FireStationServiceTest {
 
     @Test
     public void deleteFireStationTest() {
+
         FireStation fireStation = new FireStation();
         fireStation.setAddress("123 Fire St");
         fireStation.setStation(1);
@@ -101,6 +96,7 @@ public class FireStationServiceTest {
 
     @Test
     public void updateFireStationTest() {
+
         FireStation fireStation = new FireStation();
         fireStation.setAddress("123 Fire St");
         fireStation.setStation(4);
@@ -118,6 +114,7 @@ public class FireStationServiceTest {
 
     @Test
     public void testGetPersonsByStation() {
+
         MedicalRecord medicalRecord = new MedicalRecord(
                 "John",
                 "Doe",
@@ -141,6 +138,7 @@ public class FireStationServiceTest {
 
     @Test
     public void testListOfHouseServedByStation() {
+
         List<String> addresses = List.of("123 Fire St", "321 Fire St", "123 St Fire");
 
         when(fireStationRepository.getAddressByFireStation(anyList())).thenReturn(addresses);

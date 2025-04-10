@@ -19,7 +19,6 @@ public class FireStationController {
     private final PersonService personService;
     private final FireStationService fireStationService;
 
-
     @Autowired
     public FireStationController(PersonService personService, FireStationService fireStationService) {
         this.personService = personService;

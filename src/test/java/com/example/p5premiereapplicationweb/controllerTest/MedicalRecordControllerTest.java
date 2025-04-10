@@ -30,6 +30,7 @@ public class MedicalRecordControllerTest {
 
     @Test
     public void testAddMedicalRecord() throws Exception {
+
         MedicalRecordParameter medicalRecordParameter = new MedicalRecordParameter();
         medicalRecordParameter.setFirstName("John");
         medicalRecordParameter.setLastName("Doe");
@@ -52,6 +53,7 @@ public class MedicalRecordControllerTest {
 
     @Test
     public void testDeleteMedicalRecord() throws Exception {
+
         doNothing().when(medicalRecordService).deleteMedicalRecord("John", "Doe");
 
         this.mockMvc.perform(delete("/medicalRecord")
@@ -63,6 +65,7 @@ public class MedicalRecordControllerTest {
 
     @Test
     public void testUpdateMedicalRecord() throws Exception {
+
         MedicalRecordParameter medicalRecordParameter = new MedicalRecordParameter();
         medicalRecordParameter.setFirstName("John");
         medicalRecordParameter.setLastName("Doe");

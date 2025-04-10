@@ -26,6 +26,7 @@ public class FireStationRepositoryTest {
 
     @BeforeEach
     public void setUp() throws Exception {
+
         firestationRepository = new FireStationRepository();
 
         FireStation fireStation1 = new FireStation("Av de France", 10);
@@ -35,25 +36,50 @@ public class FireStationRepositoryTest {
 
         originalFireStations = new ArrayList<>(PersonService.FIRE_STATIONS);
 
-        Person person1 = new Person("John", "Doe", "Av de France", "Paris", "1234567890", "johnDoe@gmail.com");
-        Person person2 = new Person("Jane", "Doe", "Av de La Paix", "Paris", "0987654321", "janeDoe@gmail.com");
+        Person person1 = new Person(
+                "John",
+                "Doe",
+                "Av de France",
+                "Paris",
+                "1234567890",
+                "johnDoe@gmail.com"
+        );
+        Person person2 = new Person("Jane",
+                "Doe", "Av de La Paix",
+                "Paris",
+                "0987654321",
+                "janeDoe@gmail.com"
+        );
 
         PersonService.PERSONS = List.of(person1, person2);
 
-        MedicalRecord medicalRecord1 = new MedicalRecord("John", "Doe", "08/05/1985", List.of("Doliprane"), List.of());
-        MedicalRecord medicalRecord2 = new MedicalRecord("Jane", "Doe", "08/05/1985", List.of(), List.of("Peanut", "Banana"));
+        MedicalRecord medicalRecord1 = new MedicalRecord(
+                "John",
+                "Doe",
+                "08/05/1985",
+                List.of("Doliprane"),
+                List.of()
+        );
+        MedicalRecord medicalRecord2 = new MedicalRecord(
+                "Jane",
+                "Doe",
+                "08/05/1985",
+                List.of(),
+                List.of("Peanut", "Banana")
+        );
 
         PersonService.MEDICAL_RECORDS = List.of(medicalRecord1, medicalRecord2);
     }
 
     @AfterEach
     public void tearDown() throws Exception {
+
         PersonService.FIRE_STATIONS = new ArrayList<>(originalFireStations);
     }
 
-
     @Test
     public void testGetPersonsWithFireStations() {
+
         List<Person> result = firestationRepository.getPersonsWithFireStations(10);
 
         assertNotNull(result);
@@ -64,6 +90,7 @@ public class FireStationRepositoryTest {
 
     @Test
     public void testGetPhoneNumberWithFireStations() {
+
         List<String> result = firestationRepository.getPhoneNumberWithFireStations(10);
 
         assertNotNull(result);
@@ -73,6 +100,7 @@ public class FireStationRepositoryTest {
 
     @Test
     public void testGetFireStationByAddress() {
+
         int result = firestationRepository.getFireStationByAddress("Av de France");
 
         assertEquals(10, result);
@@ -80,6 +108,7 @@ public class FireStationRepositoryTest {
 
     @Test
     public void testGetAddressByFireStation() {
+
         List<String> result = firestationRepository.getAddressByFireStation(List.of(10));
 
         assertNotNull(result);
@@ -89,6 +118,7 @@ public class FireStationRepositoryTest {
 
     @Test
     public void testGetFireWithAddress() {
+
         FireStation result = firestationRepository.getFireWithAddress("Av de France");
 
         assertNotNull(result);
@@ -97,6 +127,7 @@ public class FireStationRepositoryTest {
 
     @Test
     public void testSaveFireStation() {
+
         FireStation fireStation = new FireStation("Av Jean Moulin", 15);
         firestationRepository.saveFireStation(fireStation);
 
@@ -107,6 +138,7 @@ public class FireStationRepositoryTest {
 
     @Test
     public void testDeleteFireStation() {
+
         firestationRepository.deleteFireStation("Av de La Paix", 20);
 
         assertEquals(1, PersonService.FIRE_STATIONS.size());

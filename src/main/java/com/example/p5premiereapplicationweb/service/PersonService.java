@@ -15,7 +15,6 @@ import org.springframework.stereotype.Service;
 import java.time.LocalDate;
 import java.time.Period;
 import java.time.format.DateTimeFormatter;
-import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
 import java.util.Optional;
@@ -26,19 +25,16 @@ public class PersonService {
     public static List<Person> PERSONS;
     public static List<FireStation> FIRE_STATIONS;
     public static List<MedicalRecord> MEDICAL_RECORDS;
-    private final MedicalRecordService medicalRecordService;
     private final PersonRepository personRepository;
     private final FireStationRepository fireStationRepository;
     private final MedicalRecordRepository medicalRecordRepository;
 
     @Autowired
     public PersonService(SafetyNetData safetyNetData,
-                         MedicalRecordService medicalRecordService,
                          PersonRepository personRepository,
                          FireStationRepository fireStationRepository,
                          MedicalRecordRepository medicalRecordRepository)
     {
-        this.medicalRecordService = medicalRecordService;
         this.personRepository = personRepository;
         this.fireStationRepository = fireStationRepository;
 
@@ -50,23 +46,31 @@ public class PersonService {
         this.medicalRecordRepository = medicalRecordRepository;
     }
 
+    /**
+     * Compare the birthdate and the local date to get the age of a Person
+     * @param firstName
+     * @param lastName
+     * @return
+     */
     public int getAge(String firstName, String lastName) {
         Optional<MedicalRecord> medicalRecordOptional = medicalRecordRepository.getMedicalRecordByName(
                 firstName,
                 lastName
         );
-
-        if (medicalRecordOptional.isEmpty() || medicalRecordOptional.get().getBirthdate() == null) { //Si pas de personne correspondant, retour 0
+        if (medicalRecordOptional.isEmpty() || medicalRecordOptional.get().getBirthdate() == null) {
             return 0;
         }
-
-        DateTimeFormatter formatter  = DateTimeFormatter.ofPattern("MM/dd/yyyy"); //récupère la date en mois/jour/année et la convertis en age
+        DateTimeFormatter formatter  = DateTimeFormatter.ofPattern("MM/dd/yyyy");
         LocalDate birthdate = LocalDate.parse(medicalRecordOptional.get().getBirthdate(), formatter);
 
         return Period.between(birthdate, LocalDate.now()).getYears();
     }
 
-
+    /**
+     * Return the persons who lived at an address
+     * @param address
+     * @return
+     */
     public List<FireResponseDTO> getPersonsAndInformationsForAddress(String address) {
         List<Person> persons = personRepository.getPersonsWithAddress(address);
 
@@ -78,7 +82,6 @@ public class PersonService {
                             person.getFirstName(),
                             person.getLastName()
                     );
-
                     return new FireResponseDTO(
                             person.getFirstName(),
                             person.getLastName(),
@@ -90,15 +93,19 @@ public class PersonService {
                 .toList();
     }
 
+    /**
+     * Return a list of persons served by one firestation and the count of adult and child
+     * @param stationNumber
+     * @return
+     */
     public FireStationResponseDTO getPeopleByFireStationWithAdultAndChildCount(int stationNumber) {
         var persons = fireStationRepository.getPersonsWithFireStations(stationNumber);
         var countChild = 0;
         var countAdult = 0;
 
         for (Person person : persons) {
-
-            int age = getAge(person.getFirstName(), person.getLastName()); //Utilise getAge pour récupérer l'age des person
-            if (age > 18) { //Si +18 ans alors adulte, sinon enfant
+            int age = getAge(person.getFirstName(), person.getLastName());
+            if (age > 18) {
                 countAdult++;
             }
             else {
@@ -108,6 +115,12 @@ public class PersonService {
         return new FireStationResponseDTO(persons, countAdult, countChild);
     }
 
+    /**
+     * Return a list of child at an address and a list of the others residents
+     * If there is not a child at address, return an empty list
+     * @param address
+     * @return
+     */
     public List<ChildAlertResponseDTO> getListOfChildAlerts(String address) {
 
         List<Person> persons = personRepository.getPersonsWithAddress(address);
@@ -131,6 +144,11 @@ public class PersonService {
                 .toList();
     }
 
+    /**
+     * Return informations from a person
+     * @param lastName
+     * @return
+     */
     public List<PersonInfoLastNameResponseDTO> getListOfInfoFromLastName(String lastName) {
         List<Person> persons = personRepository.getPersonsWithLastName(lastName);
         return persons.stream()
@@ -140,7 +158,6 @@ public class PersonService {
                             person.getFirstName(),
                             person.getLastName()
                     );
-
                     return new PersonInfoLastNameResponseDTO(
                             person.getLastName(),
                             person.getAddress(),
@@ -151,22 +168,29 @@ public class PersonService {
                 .toList();
     }
 
+    /**
+     * Return a list of email from residents of a city
+     * @param city
+     * @return
+     */
     public CommunityEmailResponseDTO getAllEmailsFromCity(String city) {
         var email = personRepository.getEmailsFromCity(city);
 
         return new CommunityEmailResponseDTO(email);
     }
 
+    /**
+     * Save a Person in a list
+     * @param personParameter
+     */
     public void addPerson (PersonParameter personParameter) {
         Person existingPerson = personRepository.getPersonsWithFirstNameAndLastName(
                 personParameter.getFirstName(),
                 personParameter.getLastName()
         );
-
         if (existingPerson != null) {
             throw new IllegalArgumentException("Cette personne existe déjà.");
         }
-
         Person person = new Person(
                 personParameter.getFirstName(),
                 personParameter.getLastName(),
@@ -176,27 +200,39 @@ public class PersonService {
                 personParameter.getPhone(),
                 personParameter.getEmail()
                 );
-
         personRepository.savePerson(person);
     }
 
+    /**
+     * Delete a Person from a list
+     * @param firstName
+     * @param lastName
+     */
     public void deletePerson (String firstName, String lastName) {
                 personRepository.deletePerson(firstName, lastName);
     }
 
+    /**
+     * Update a Person from a list
+     * @param personParameter
+     */
     public void updatePerson (PersonParameter personParameter) {
         Person person = personRepository.getPersonsWithFirstNameAndLastName(
                 personParameter.getFirstName(),
                 personParameter.getLastName()
         );
-
-            person.setPhone(personParameter.getPhone());
-            person.setEmail(personParameter.getEmail());
-            person.setAddress(personParameter.getAddress());
-            person.setCity(personParameter.getCity());
-            person.setZip(personParameter.getZip());
+        person.setPhone(personParameter.getPhone());
+        person.setEmail(personParameter.getEmail());
+        person.setAddress(personParameter.getAddress());
+        person.setCity(personParameter.getCity());
+        person.setZip(personParameter.getZip());
     }
 
+    /**
+     * Return a list of residents of an address
+     * @param address
+     * @return
+     */
     public List<PersonInfoDTO> getListOfResidents (String address) {
         List<Person> residents = personRepository.getPersonsWithAddress(address);
         return residents.stream()
@@ -206,7 +242,6 @@ public class PersonService {
                             person.getFirstName(),
                             person.getLastName()
                     );
-
                     return new PersonInfoDTO(
                             person.getFirstName(),
                             person.getLastName(),

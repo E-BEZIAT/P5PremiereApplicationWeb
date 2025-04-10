@@ -1,43 +1,46 @@
 package com.example.p5premiereapplicationweb.service;
 
 import com.example.p5premiereapplicationweb.model.FireStation;
-import com.example.p5premiereapplicationweb.model.MedicalRecord;
-import com.example.p5premiereapplicationweb.model.Person;
 import com.example.p5premiereapplicationweb.model.parameter.FireStationParameter;
-import com.example.p5premiereapplicationweb.model.response.PersonInfoDTO;
 import com.example.p5premiereapplicationweb.model.response.PersonsByAddressDTO;
 import com.example.p5premiereapplicationweb.model.response.PhoneAlertResponseDTO;
 import com.example.p5premiereapplicationweb.model.response.StationResponseDTO;
 import com.example.p5premiereapplicationweb.repository.FireStationRepository;
-import com.example.p5premiereapplicationweb.repository.PersonRepository;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
-import java.util.Optional;
 
 @Service
 public class FireStationService {
 
     private final FireStationRepository fireStationRepository;
-    private final PersonRepository personRepository;
     private final PersonService personService;
-    private final MedicalRecordService medicalRecordService;
 
     @Autowired
-    public FireStationService(FireStationRepository fireStationRepository, PersonRepository personRepository, PersonService personService, MedicalRecordService medicalRecordService) {
+    public FireStationService(FireStationRepository fireStationRepository,
+                              PersonService personService
+    ) {
         this.fireStationRepository = fireStationRepository;
-        this.personRepository = personRepository;
         this.personService = personService;
-        this.medicalRecordService = medicalRecordService;
     }
 
+    /**
+     * Return a list of phone numbers
+     * @param fireStation
+     * @return
+     */
     public PhoneAlertResponseDTO getListOfPhoneNumbers(int fireStation) {
         var phoneNumbersList = fireStationRepository.getPhoneNumberWithFireStations(fireStation);
 
         return new PhoneAlertResponseDTO(phoneNumbersList);
     }
 
+    /**
+     * Return a list of Persons served by stations
+     * @param station
+     * @return
+     */
     public StationResponseDTO getPersonsByStation(int station) {
         List<String> addresses = fireStationRepository.getAddressByFireStation(List.of(station));
 
@@ -48,30 +51,46 @@ public class FireStationService {
         return new StationResponseDTO(station, personsByAddress);
     }
 
+    /**
+     * Return a list of Persons living at an address
+     * @param stations
+     * @return
+     */
     public List<StationResponseDTO> listOfHouseServedByStation(List<Integer> stations) {
         return stations.stream()
                 .map(this::getPersonsByStation)
                 .toList();
     }
 
+    /**
+     * Save a new FireStation in the list
+     * @param fireStationParameter
+     */
     public void addFireStation(FireStationParameter fireStationParameter) {
         FireStation newFireStation = new FireStation(
                 fireStationParameter.getAddress(),
                 fireStationParameter.getStation()
         );
-
         fireStationRepository.saveFireStation(newFireStation);
     }
 
+    /**
+     * Delete a FireStation from the list
+     * @param address
+     * @param stationNumber
+     */
     public void deleteFireStation(String address, int stationNumber) {
                 fireStationRepository.deleteFireStation(address, stationNumber);
     }
 
+    /**
+     * Update a FireStation from the list
+     * @param fireStationParameter
+     */
     public void updateFireStation(FireStationParameter fireStationParameter) {
          FireStation fireStation = fireStationRepository.getFireWithAddress(
                  fireStationParameter.getAddress()
          );
-
-            fireStation.setStation(fireStationParameter.getStation());
+         fireStation.setStation(fireStationParameter.getStation());
     }
 }

@@ -3,7 +3,6 @@ package com.example.p5premiereapplicationweb.repositoryTest;
 import com.example.p5premiereapplicationweb.model.FireStation;
 import com.example.p5premiereapplicationweb.model.MedicalRecord;
 import com.example.p5premiereapplicationweb.model.Person;
-import com.example.p5premiereapplicationweb.repository.FireStationRepository;
 import com.example.p5premiereapplicationweb.repository.PersonRepository;
 import com.example.p5premiereapplicationweb.service.PersonService;
 import org.junit.jupiter.api.AfterEach;
@@ -34,26 +33,54 @@ public class PersonRepositoryTest {
 
         PersonService.FIRE_STATIONS = new ArrayList<>(List.of(fireStation1, fireStation2));
 
-        Person person1 = new Person("John", "Doe", "Av de France", "Paris", "1234567890", "johnDoe@gmail.com");
-        Person person2 = new Person("Jane", "Doe", "Av de La Paix", "Paris", "0987654321", "janeDoe@gmail.com");
+        Person person1 = new Person(
+                "John",
+                "Doe",
+                "Av de France",
+                "Paris",
+                "1234567890",
+                "johnDoe@gmail.com"
+        );
+        Person person2 = new Person(
+                "Jane",
+                "Doe",
+                "Av de La Paix",
+                "Paris",
+                "0987654321",
+                "janeDoe@gmail.com"
+        );
 
         PersonService.PERSONS = new ArrayList<>(List.of(person1, person2));
 
         originalPersons = new ArrayList<>(PersonService.PERSONS);
 
-        MedicalRecord medicalRecord1 = new MedicalRecord("John", "Doe", "08/05/1985", List.of("Doliprane"), List.of());
-        MedicalRecord medicalRecord2 = new MedicalRecord("Jane", "Doe", "08/05/1985", List.of(), List.of("Peanut", "Banana"));
+        MedicalRecord medicalRecord1 = new MedicalRecord(
+                "John",
+                "Doe",
+                "08/05/1985",
+                List.of("Doliprane"),
+                List.of()
+        );
+        MedicalRecord medicalRecord2 = new MedicalRecord(
+                "Jane",
+                "Doe",
+                "08/05/1985",
+                List.of(),
+                List.of("Peanut", "Banana")
+        );
 
         PersonService.MEDICAL_RECORDS = List.of(medicalRecord1, medicalRecord2);
     }
 
     @AfterEach
     public void tearDown() throws Exception {
+
         PersonService.PERSONS = new ArrayList<>(originalPersons);
     }
 
     @Test
     public void testGetPersonsWithAddress() {
+
         List<Person> result = personRepository.getPersonsWithAddress("Av de France");
 
         assertNotNull(result);
@@ -64,6 +91,7 @@ public class PersonRepositoryTest {
 
     @Test
     public void testGetPersonsWithLastName() {
+
         List<Person> result = personRepository.getPersonsWithLastName("Doe");
 
         assertNotNull(result);
@@ -76,6 +104,7 @@ public class PersonRepositoryTest {
 
     @Test
     public void testGetPersonsWithFirstNameAndLastName() {
+
         Person result = personRepository.getPersonsWithFirstNameAndLastName("Jane", "Doe");
 
         assertNotNull(result);
@@ -86,6 +115,7 @@ public class PersonRepositoryTest {
 
     @Test
     public void testGetEmailsFromCity() {
+
         List<String> result = personRepository.getEmailsFromCity("Paris");
 
         assertNotNull(result);
@@ -96,6 +126,7 @@ public class PersonRepositoryTest {
 
     @Test
     public void testSavePerson() {
+
         Person person = new Person(
                 "Franklin",
                 "Doe",
@@ -115,6 +146,7 @@ public class PersonRepositoryTest {
 
     @Test
     public void testDeletePerson() {
+
         personRepository.deletePerson("Jane", "Doe");
 
         assertNotNull(PersonService.PERSONS);

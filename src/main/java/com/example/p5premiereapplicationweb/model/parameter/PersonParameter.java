@@ -1,6 +1,7 @@
 package com.example.p5premiereapplicationweb.model.parameter;
 
 public class PersonParameter {
+
     private String firstName;
     private String lastName;
     private String address;

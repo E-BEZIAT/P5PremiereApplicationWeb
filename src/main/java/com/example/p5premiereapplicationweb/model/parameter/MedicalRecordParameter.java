@@ -5,6 +5,7 @@ import lombok.ToString;
 import java.util.List;
  @ToString
 public class MedicalRecordParameter {
+
     private String firstName;
     private String lastName;
     private String birthdate;
