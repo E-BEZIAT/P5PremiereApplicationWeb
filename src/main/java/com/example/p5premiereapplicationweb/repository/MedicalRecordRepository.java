@@ -5,7 +5,7 @@ import org.springframework.stereotype.Service;
 
 import java.util.Optional;
 
-import static com.example.p5premiereapplicationweb.service.PersonService.MEDICAL_RECORDS;
+import static com.example.p5premiereapplicationweb.service.MedicalRecordService.MEDICAL_RECORDS;
 
 @Service
 public class MedicalRecordRepository {

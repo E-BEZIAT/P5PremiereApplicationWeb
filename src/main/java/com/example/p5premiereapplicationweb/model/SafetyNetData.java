@@ -34,7 +34,7 @@ public class SafetyNetData {
         this.fireStations = fireStations;
     }
 
-    public void addFirestation(FireStation firestation) {
+    public void addFireStation(FireStation firestation) {
         this.fireStations.add(firestation);
     }
 

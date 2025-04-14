@@ -4,6 +4,7 @@ import com.example.p5premiereapplicationweb.model.MedicalRecord;
 import com.example.p5premiereapplicationweb.model.SafetyNetData;
 import com.example.p5premiereapplicationweb.model.parameter.MedicalRecordParameter;
 import com.example.p5premiereapplicationweb.repository.MedicalRecordRepository;
+import com.example.p5premiereapplicationweb.service.DataService;
 import com.example.p5premiereapplicationweb.service.MedicalRecordService;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -31,10 +32,13 @@ public class MedicalRecordServiceTest {
     @Mock
     private SafetyNetData safetyNetData;
 
+    @Mock
+    private DataService dataService;
+
     @BeforeEach
     public void setUp() {
 
-        medicalRecordService = new MedicalRecordService(safetyNetData, medicalRecordRepository);
+        medicalRecordService = new MedicalRecordService(safetyNetData, medicalRecordRepository, dataService);
     }
 
     @Test
@@ -47,18 +51,16 @@ public class MedicalRecordServiceTest {
         parameter.setMedications(List.of("tradoxidine:400mg"));
         parameter.setAllergies(List.of("illisoxian"));
 
-        ArgumentCaptor<MedicalRecord> captor = ArgumentCaptor.forClass(MedicalRecord.class);
-
         doNothing().when(medicalRecordRepository).saveMedicalRecord(any(MedicalRecord.class));
         medicalRecordService.addMedicalRecord(parameter);
 
-        verify(medicalRecordRepository).saveMedicalRecord(captor.capture());
-        MedicalRecord medicalRecord = captor.getValue();
-        assertEquals("John", medicalRecord.getFirstName());
-        assertEquals("Doe", medicalRecord.getLastName());
-        assertEquals("08/05/1996", medicalRecord.getBirthdate());
-        assertEquals(List.of("tradoxidine:400mg"), medicalRecord.getMedications());
-        assertEquals(List.of("illisoxian"), medicalRecord.getAllergies());
+        verify(medicalRecordRepository).saveMedicalRecord(new MedicalRecord(
+                "John",
+                "Doe",
+                "08/05/1996",
+                List.of("tradoxidine:400mg"),
+                List.of("illisoxian")
+        ));
     }
 
     @Test

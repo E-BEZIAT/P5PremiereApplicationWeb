@@ -7,7 +7,7 @@ import org.springframework.stereotype.Service;
 import java.util.List;
 import java.util.stream.Collectors;
 
-import static com.example.p5premiereapplicationweb.service.PersonService.FIRE_STATIONS;
+import static com.example.p5premiereapplicationweb.service.FireStationService.FIRE_STATIONS;
 import static com.example.p5premiereapplicationweb.service.PersonService.PERSONS;
 
 @Service

@@ -8,6 +8,7 @@ import com.example.p5premiereapplicationweb.model.response.*;
 import com.example.p5premiereapplicationweb.repository.FireStationRepository;
 import com.example.p5premiereapplicationweb.repository.MedicalRecordRepository;
 import com.example.p5premiereapplicationweb.repository.PersonRepository;
+import com.example.p5premiereapplicationweb.service.DataService;
 import com.example.p5premiereapplicationweb.service.MedicalRecordService;
 import com.example.p5premiereapplicationweb.service.PersonService;
 import org.junit.jupiter.api.BeforeEach;
@@ -48,6 +49,9 @@ public class PersonServiceTest {
     @Mock
     private MedicalRecordRepository medicalRecordRepository;
 
+    @Mock
+    private DataService dataService;
+
     @BeforeEach
     public void setUp() {
 
@@ -56,7 +60,8 @@ public class PersonServiceTest {
                 safetyNetData,
                 personRepository,
                 fireStationRepository,
-                medicalRecordRepository
+                medicalRecordRepository,
+                dataService
         );
     }
 
@@ -71,20 +76,19 @@ public class PersonServiceTest {
         personParameter.setCity("New York");
         personParameter.setPhone("1234567890");
         personParameter.setZip(97451);
-        ArgumentCaptor<Person> captor = ArgumentCaptor.forClass(Person.class);
 
         doNothing().when(personRepository).savePerson(any(Person.class));
         personService.addPerson(personParameter);
 
-        verify(personRepository).savePerson(captor.capture());
-        Person person = captor.getValue();
-        assertEquals("John", person.getFirstName());
-        assertEquals("Doe", person.getLastName());
-        assertEquals("john@doe.com", person.getEmail());
-        assertEquals("123 Fire St", person.getAddress());
-        assertEquals("1234567890", person.getPhone());
-        assertEquals("New York", person.getCity());
-        assertEquals(97451, person.getZip());
+        verify(personRepository).savePerson(new Person(
+                "John",
+                "Doe",
+                "123 Fire St",
+                "New York",
+                97451,
+                "1234567890",
+                "john@doe.com"
+        ));
     }
 
     @Test

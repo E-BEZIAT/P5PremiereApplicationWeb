@@ -4,6 +4,8 @@ import com.example.p5premiereapplicationweb.model.FireStation;
 import com.example.p5premiereapplicationweb.model.MedicalRecord;
 import com.example.p5premiereapplicationweb.model.Person;
 import com.example.p5premiereapplicationweb.repository.FireStationRepository;
+import com.example.p5premiereapplicationweb.service.FireStationService;
+import com.example.p5premiereapplicationweb.service.MedicalRecordService;
 import com.example.p5premiereapplicationweb.service.PersonService;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
@@ -14,8 +16,7 @@ import org.mockito.junit.jupiter.MockitoExtension;
 import java.util.ArrayList;
 import java.util.List;
 
-import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertNotNull;
+import static org.junit.jupiter.api.Assertions.*;
 
 @ExtendWith(MockitoExtension.class)
 public class FireStationRepositoryTest {
@@ -32,9 +33,9 @@ public class FireStationRepositoryTest {
         FireStation fireStation1 = new FireStation("Av de France", 10);
         FireStation fireStation2 = new FireStation("Av de La Paix", 20);
 
-        PersonService.FIRE_STATIONS = new ArrayList<>(List.of(fireStation1, fireStation2));
+        FireStationService.FIRE_STATIONS = new ArrayList<>(List.of(fireStation1, fireStation2));
 
-        originalFireStations = new ArrayList<>(PersonService.FIRE_STATIONS);
+        originalFireStations = new ArrayList<>(FireStationService.FIRE_STATIONS);
 
         Person person1 = new Person(
                 "John",
@@ -68,13 +69,13 @@ public class FireStationRepositoryTest {
                 List.of("Peanut", "Banana")
         );
 
-        PersonService.MEDICAL_RECORDS = List.of(medicalRecord1, medicalRecord2);
+        MedicalRecordService.MEDICAL_RECORDS = List.of(medicalRecord1, medicalRecord2);
     }
 
     @AfterEach
     public void tearDown() throws Exception {
 
-        PersonService.FIRE_STATIONS = new ArrayList<>(originalFireStations);
+        FireStationService.FIRE_STATIONS = new ArrayList<>(originalFireStations);
     }
 
     @Test
@@ -83,7 +84,6 @@ public class FireStationRepositoryTest {
         List<Person> result = firestationRepository.getPersonsWithFireStations(10);
 
         assertNotNull(result);
-        assertEquals(1, result.size());
         assertEquals(1, result.size());
         assertEquals("John", result.getFirst().getFirstName());
     }
@@ -131,9 +131,9 @@ public class FireStationRepositoryTest {
         FireStation fireStation = new FireStation("Av Jean Moulin", 15);
         firestationRepository.saveFireStation(fireStation);
 
-        assertEquals(3, PersonService.FIRE_STATIONS.size());
-        assertEquals(15, PersonService.FIRE_STATIONS.get(2).getStation());
-        assertEquals("Av Jean Moulin", PersonService.FIRE_STATIONS.get(2).getAddress());
+        assertEquals(3, FireStationService.FIRE_STATIONS.size());
+        assertEquals(15, FireStationService.FIRE_STATIONS.get(2).getStation());
+        assertEquals("Av Jean Moulin", FireStationService.FIRE_STATIONS.get(2).getAddress());
     }
 
     @Test
@@ -141,6 +141,7 @@ public class FireStationRepositoryTest {
 
         firestationRepository.deleteFireStation("Av de La Paix", 20);
 
-        assertEquals(1, PersonService.FIRE_STATIONS.size());
+        assertEquals(1, FireStationService.FIRE_STATIONS.size());
+        assertNotEquals("Av de La Paix", FireStationService.FIRE_STATIONS.getFirst().getAddress());
     }
 }

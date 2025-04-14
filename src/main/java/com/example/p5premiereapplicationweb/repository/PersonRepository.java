@@ -41,7 +41,8 @@ public class PersonRepository {
     public Person getPersonsWithFirstNameAndLastName(String firstName, String lastName) {
         return PERSONS.stream()
                 .filter(p -> p.getFirstName().equals(firstName) && p.getLastName().equals(lastName))
-                .findFirst().orElseThrow();
+                .findFirst()
+                .orElse(null);
     }
 
     /**

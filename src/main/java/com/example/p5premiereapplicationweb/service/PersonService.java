@@ -1,6 +1,5 @@
 package com.example.p5premiereapplicationweb.service;
 
-import com.example.p5premiereapplicationweb.model.FireStation;
 import com.example.p5premiereapplicationweb.model.MedicalRecord;
 import com.example.p5premiereapplicationweb.model.Person;
 import com.example.p5premiereapplicationweb.model.SafetyNetData;
@@ -23,27 +22,25 @@ import java.util.Optional;
 public class PersonService {
 
     public static List<Person> PERSONS;
-    public static List<FireStation> FIRE_STATIONS;
-    public static List<MedicalRecord> MEDICAL_RECORDS;
     private final PersonRepository personRepository;
     private final FireStationRepository fireStationRepository;
     private final MedicalRecordRepository medicalRecordRepository;
+    private final DataService dataService;
 
     @Autowired
     public PersonService(SafetyNetData safetyNetData,
                          PersonRepository personRepository,
                          FireStationRepository fireStationRepository,
-                         MedicalRecordRepository medicalRecordRepository)
+                         MedicalRecordRepository medicalRecordRepository, DataService dataService)
     {
         this.personRepository = personRepository;
         this.fireStationRepository = fireStationRepository;
 
-        if (PERSONS == null || FIRE_STATIONS == null || MEDICAL_RECORDS == null) {
+        if (PERSONS == null) {
             PERSONS = safetyNetData.getPersons();
-            FIRE_STATIONS = safetyNetData.getFireStations();
-            MEDICAL_RECORDS = safetyNetData.getMedicalRecords();
         }
         this.medicalRecordRepository = medicalRecordRepository;
+        this.dataService = dataService;
     }
 
     /**
@@ -201,6 +198,8 @@ public class PersonService {
                 personParameter.getEmail()
                 );
         personRepository.savePerson(person);
+
+        dataService.writeData();
     }
 
     /**
@@ -210,6 +209,8 @@ public class PersonService {
      */
     public void deletePerson (String firstName, String lastName) {
                 personRepository.deletePerson(firstName, lastName);
+
+        dataService.writeData();
     }
 
     /**
@@ -226,6 +227,8 @@ public class PersonService {
         person.setAddress(personParameter.getAddress());
         person.setCity(personParameter.getCity());
         person.setZip(personParameter.getZip());
+
+        dataService.writeData(); //écrit les données dans le fichier
     }
 
     /**

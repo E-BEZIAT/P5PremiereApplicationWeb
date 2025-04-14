@@ -2,19 +2,18 @@ package com.example.p5premiereapplicationweb.serviceTest;
 
 import com.example.p5premiereapplicationweb.model.FireStation;
 import com.example.p5premiereapplicationweb.model.MedicalRecord;
+import com.example.p5premiereapplicationweb.model.SafetyNetData;
 import com.example.p5premiereapplicationweb.model.parameter.FireStationParameter;
 import com.example.p5premiereapplicationweb.model.response.PersonInfoDTO;
 import com.example.p5premiereapplicationweb.model.response.PhoneAlertResponseDTO;
 import com.example.p5premiereapplicationweb.model.response.StationResponseDTO;
 import com.example.p5premiereapplicationweb.repository.FireStationRepository;
-import com.example.p5premiereapplicationweb.repository.PersonRepository;
+import com.example.p5premiereapplicationweb.service.DataService;
 import com.example.p5premiereapplicationweb.service.FireStationService;
-import com.example.p5premiereapplicationweb.service.MedicalRecordService;
 import com.example.p5premiereapplicationweb.service.PersonService;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
-import org.mockito.ArgumentCaptor;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
 
@@ -36,17 +35,19 @@ public class FireStationServiceTest {
     private PersonService personService;
 
     @Mock
-    private PersonRepository personRepository;
+    private SafetyNetData safetyNetData;
 
     @Mock
-    private MedicalRecordService medicalRecordService;
+    private DataService dataService;
 
     @BeforeEach
     public void setUp(){
 
         fireStationService = new FireStationService(
+                safetyNetData,
                 fireStationRepository,
-                personService
+                personService,
+                dataService
         );
     }
 
@@ -60,6 +61,8 @@ public class FireStationServiceTest {
         assertNotNull(result);
         verify(fireStationRepository, times(1)).getPhoneNumberWithFireStations(2);
         assertEquals(2, result.getPhoneNumbersList().size());
+        assertEquals("1234567890", result.getPhoneNumbersList().get(0));
+        assertEquals("9876543210", result.getPhoneNumbersList().get(1));
     }
 
     @Test
@@ -68,15 +71,12 @@ public class FireStationServiceTest {
         FireStationParameter fireStationParameter = new FireStationParameter();
         fireStationParameter.setAddress("123 Fire St");
         fireStationParameter.setStation(1);
-        ArgumentCaptor<FireStation> captor = ArgumentCaptor.forClass(FireStation.class);
 
         doNothing().when(fireStationRepository).saveFireStation(any(FireStation.class));
         fireStationService.addFireStation(fireStationParameter);
 
-        verify(fireStationRepository).saveFireStation(captor.capture());
-        FireStation capturedFireStation = captor.getValue();
-        assertEquals("123 Fire St", capturedFireStation.getAddress());
-        assertEquals(1, capturedFireStation.getStation());
+        verify(fireStationRepository, times(1))
+                .saveFireStation(new FireStation("123 Fire St", 1));
     }
 
     @Test
@@ -124,7 +124,12 @@ public class FireStationServiceTest {
         );
 
         PersonInfoDTO personInfoDTO = new PersonInfoDTO(
-                "John", "Doe", "1234657890", 30, medicalRecord);
+                "John",
+                "Doe",
+                "1234657890",
+                30,
+                medicalRecord
+        );
 
         when(fireStationRepository.getAddressByFireStation(List.of(1))).thenReturn(List.of("123 Fire St"));
         when(personService.getListOfResidents("123 Fire St")).thenReturn(List.of(personInfoDTO));

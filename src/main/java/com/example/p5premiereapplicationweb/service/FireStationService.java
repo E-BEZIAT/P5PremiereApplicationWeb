@@ -1,6 +1,7 @@
 package com.example.p5premiereapplicationweb.service;
 
 import com.example.p5premiereapplicationweb.model.FireStation;
+import com.example.p5premiereapplicationweb.model.SafetyNetData;
 import com.example.p5premiereapplicationweb.model.parameter.FireStationParameter;
 import com.example.p5premiereapplicationweb.model.response.PersonsByAddressDTO;
 import com.example.p5premiereapplicationweb.model.response.PhoneAlertResponseDTO;
@@ -14,15 +15,22 @@ import java.util.List;
 @Service
 public class FireStationService {
 
+    public static List<FireStation> FIRE_STATIONS;
     private final FireStationRepository fireStationRepository;
     private final PersonService personService;
+    private final DataService dataService;
 
     @Autowired
-    public FireStationService(FireStationRepository fireStationRepository,
-                              PersonService personService
-    ) {
+    public FireStationService(SafetyNetData safetyNetData, FireStationRepository fireStationRepository,
+                              PersonService personService, DataService dataService) {
         this.fireStationRepository = fireStationRepository;
+
+        if (FIRE_STATIONS == null) {
+            FIRE_STATIONS = safetyNetData.getFireStations();
+        }
+
         this.personService = personService;
+        this.dataService = dataService;
     }
 
     /**
@@ -72,6 +80,8 @@ public class FireStationService {
                 fireStationParameter.getStation()
         );
         fireStationRepository.saveFireStation(newFireStation);
+
+        dataService.writeData();
     }
 
     /**
@@ -81,6 +91,8 @@ public class FireStationService {
      */
     public void deleteFireStation(String address, int stationNumber) {
                 fireStationRepository.deleteFireStation(address, stationNumber);
+
+        dataService.writeData();
     }
 
     /**
@@ -92,5 +104,7 @@ public class FireStationService {
                  fireStationParameter.getAddress()
          );
          fireStation.setStation(fireStationParameter.getStation());
+
+        dataService.writeData();
     }
 }
