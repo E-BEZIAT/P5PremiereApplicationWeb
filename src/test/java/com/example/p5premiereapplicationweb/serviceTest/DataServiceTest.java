@@ -31,6 +31,7 @@ public class DataServiceTest {
 
     @Test
     public void testInitData() throws Exception {
+
         SafetyNetData safetyNetData = new SafetyNetData();
         safetyNetData.setPersons(new ArrayList<>());
         safetyNetData.setMedicalRecords(new ArrayList<>());
