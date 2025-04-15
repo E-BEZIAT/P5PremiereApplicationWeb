@@ -1,5 +1,6 @@
 package com.example.p5premiereapplicationweb.serviceTest;
 
+import com.example.p5premiereapplicationweb.model.FireStation;
 import com.example.p5premiereapplicationweb.model.MedicalRecord;
 import com.example.p5premiereapplicationweb.model.Person;
 import com.example.p5premiereapplicationweb.model.SafetyNetData;
@@ -9,6 +10,7 @@ import com.example.p5premiereapplicationweb.repository.FireStationRepository;
 import com.example.p5premiereapplicationweb.repository.MedicalRecordRepository;
 import com.example.p5premiereapplicationweb.repository.PersonRepository;
 import com.example.p5premiereapplicationweb.service.DataService;
+import com.example.p5premiereapplicationweb.service.FireStationService;
 import com.example.p5premiereapplicationweb.service.MedicalRecordService;
 import com.example.p5premiereapplicationweb.service.PersonService;
 import org.junit.jupiter.api.BeforeEach;
@@ -19,11 +21,11 @@ import org.mockito.MockitoAnnotations;
 import java.time.LocalDate;
 import java.time.Period;
 import java.time.format.DateTimeFormatter;
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
 
-import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertTrue;
+import static org.junit.jupiter.api.Assertions.*;
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.ArgumentMatchers.anyString;
 import static org.mockito.Mockito.*;
@@ -88,6 +90,7 @@ public class PersonServiceTest {
                 "1234567890",
                 "john@doe.com"
         ));
+        verify(dataService, times(1)).writeData();
     }
 
     @Test
@@ -107,6 +110,7 @@ public class PersonServiceTest {
 
         verify(personRepository, times(1))
                 .deletePerson(person.getFirstName(), person.getLastName());
+        verify(dataService, times(1)).writeData();
     }
 
     @Test
@@ -135,6 +139,7 @@ public class PersonServiceTest {
         personService.updatePerson(personParameter);
 
         verify(personRepository, times(1)).getPersonsWithFirstNameAndLastName("John", "Doe");
+        verify(dataService, times(1)).writeData();
     }
 
     @Test
@@ -466,5 +471,26 @@ public class PersonServiceTest {
         assertEquals("0987654321", result.get(1).getPhoneNumber());
         assertEquals(38, result.get(1).getAge());
         assertEquals(medicalRecord2, result.get(1).getMedicalRecord());
+    }
+
+    @Test
+    public void testPersonIsNull() {
+        PersonService.PERSONS = null;
+
+        List<Person> person = new ArrayList<>();
+        person.add(new Person());
+
+        when(safetyNetData.getPersons()).thenReturn(person);
+
+        personService = new PersonService(
+                safetyNetData,
+                personRepository,
+                fireStationRepository,
+                medicalRecordRepository,
+                dataService
+        );
+
+        assertNotNull(PersonService.PERSONS);
+        assertEquals(person, PersonService.PERSONS);
     }
 }

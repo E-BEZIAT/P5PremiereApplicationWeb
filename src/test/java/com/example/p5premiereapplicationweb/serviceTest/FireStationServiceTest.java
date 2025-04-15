@@ -10,6 +10,7 @@ import com.example.p5premiereapplicationweb.model.response.StationResponseDTO;
 import com.example.p5premiereapplicationweb.repository.FireStationRepository;
 import com.example.p5premiereapplicationweb.service.DataService;
 import com.example.p5premiereapplicationweb.service.FireStationService;
+import com.example.p5premiereapplicationweb.service.MedicalRecordService;
 import com.example.p5premiereapplicationweb.service.PersonService;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -17,6 +18,7 @@ import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
 
+import java.util.ArrayList;
 import java.util.List;
 
 import static org.junit.jupiter.api.Assertions.*;
@@ -77,14 +79,13 @@ public class FireStationServiceTest {
 
         verify(fireStationRepository, times(1))
                 .saveFireStation(new FireStation("123 Fire St", 1));
+        verify(dataService, times(1)).writeData();
     }
 
     @Test
     public void deleteFireStationTest() {
 
-        FireStation fireStation = new FireStation();
-        fireStation.setAddress("123 Fire St");
-        fireStation.setStation(1);
+        FireStation fireStation = new FireStation("123 Fire St", 1);
 
         doNothing().when(fireStationRepository).deleteFireStation(anyString(), anyInt());
 
@@ -92,14 +93,13 @@ public class FireStationServiceTest {
 
         verify(fireStationRepository, times(1))
                 .deleteFireStation(fireStation.getAddress(), fireStation.getStation());
+        verify(dataService, times(1)).writeData();
     }
 
     @Test
     public void updateFireStationTest() {
 
-        FireStation fireStation = new FireStation();
-        fireStation.setAddress("123 Fire St");
-        fireStation.setStation(4);
+        FireStation fireStation = new FireStation("123 Fire St", 4);
 
         FireStationParameter fireStationParameter = new FireStationParameter();
         fireStationParameter.setAddress("123 Fire St");
@@ -110,6 +110,7 @@ public class FireStationServiceTest {
         fireStationService.updateFireStation(fireStationParameter);
 
         verify(fireStationRepository, times(1)).getFireWithAddress("123 Fire St");
+        verify(dataService, times(1)).writeData();
     }
 
     @Test
@@ -153,5 +154,20 @@ public class FireStationServiceTest {
         assertEquals(2, result.size());
         assertTrue(result.getFirst().getPersonsByAddress().stream()
                 .anyMatch(person -> person.getAddress().equals("123 Fire St")));
+    }
+
+    @Test
+    public void testFireStationIsNull() {
+        FireStationService.FIRE_STATIONS = null;
+
+        List<FireStation> fireStation = new ArrayList<>();
+        fireStation.add(new FireStation());
+
+        when(safetyNetData.getFireStations()).thenReturn(fireStation);
+
+        fireStationService = new FireStationService(safetyNetData, fireStationRepository, personService, dataService);
+
+        assertNotNull(FireStationService.FIRE_STATIONS);
+        assertEquals(fireStation, FireStationService.FIRE_STATIONS);
     }
 }

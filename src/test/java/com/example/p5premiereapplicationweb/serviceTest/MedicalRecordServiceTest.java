@@ -12,8 +12,11 @@ import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
 
+import java.util.ArrayList;
 import java.util.List;
 
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.ArgumentMatchers.anyString;
 import static org.mockito.Mockito.*;
@@ -59,6 +62,7 @@ public class MedicalRecordServiceTest {
                 List.of("tradoxidine:400mg"),
                 List.of("illisoxian")
         ));
+        verify(dataService, times(1)).writeData();
     }
 
     @Test
@@ -77,6 +81,7 @@ public class MedicalRecordServiceTest {
         medicalRecordService.deleteMedicalRecord(medicalRecord.getFirstName(), medicalRecord.getLastName());
 
         verify(medicalRecordRepository, times(1)).deleteMedicalRecord(anyString(), anyString());
+        verify(dataService, times(1)).writeData();
     }
 
     @Test
@@ -97,10 +102,28 @@ public class MedicalRecordServiceTest {
         parameter.setMedications(List.of("tradoxidine:400mg"));
         parameter.setAllergies(List.of("illisoxian"));
 
-        when(medicalRecordRepository.getMedicalRecordWithFirstNameAndLastName("John", "Doe")).thenReturn(medicalRecord);
+        when(medicalRecordRepository.getMedicalRecordWithFirstNameAndLastName("John", "Doe"))
+                .thenReturn(medicalRecord);
 
         medicalRecordService.updateMedicalRecord(parameter);
 
-        verify(medicalRecordRepository, times(1)).getMedicalRecordWithFirstNameAndLastName("John", "Doe");
+        verify(medicalRecordRepository, times(1))
+                .getMedicalRecordWithFirstNameAndLastName("John", "Doe");
+        verify(dataService, times(1)).writeData();
+    }
+
+    @Test
+    public void testMedicalRecordIsNull() {
+        MedicalRecordService.MEDICAL_RECORDS = null;
+
+        List<MedicalRecord> medicalRecords = new ArrayList<>();
+        medicalRecords.add(new MedicalRecord());
+
+        when(safetyNetData.getMedicalRecords()).thenReturn(medicalRecords);
+
+        medicalRecordService = new MedicalRecordService(safetyNetData, medicalRecordRepository, dataService);
+
+        assertNotNull(MedicalRecordService.MEDICAL_RECORDS);
+        assertEquals(medicalRecords, MedicalRecordService.MEDICAL_RECORDS);
     }
 }
