@@ -21,22 +21,10 @@ public class DataServiceTest {
     @Mock
     private JsonReader jsonReader;
 
-    @Mock
-    private SafetyNetData safetyNetData;
-
-    @Mock
-    private PersonService personService;
-
-    @Mock
-    private FireStationService fireStationService;
-
-    @Mock
-    private MedicalRecordService medicalRecordService;
-
     private DataService dataService;
 
     @BeforeEach
-    public void setUp() throws Exception {
+    public void setUp() {
         MockitoAnnotations.openMocks(this);
         dataService = new DataService();
     }
