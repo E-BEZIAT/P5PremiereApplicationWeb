@@ -13,7 +13,6 @@ import com.example.p5premiereapplicationweb.service.MedicalRecordService;
 import com.example.p5premiereapplicationweb.service.PersonService;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
-import org.mockito.ArgumentCaptor;
 import org.mockito.Mock;
 import org.mockito.MockitoAnnotations;
 
